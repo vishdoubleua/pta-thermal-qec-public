@@ -1,6 +1,6 @@
 # E2/E3 report: T2/T1 sweep and noise placement
 
-Generated 2026-11-25T05:00:23, git b77e84ed12 (dirty).
+Generated 2026-11-25T20:42:04, git 326b91a25b (dirty).
 
 B = log10(p_PTA / p_exact), PTA-trained table on both test sets (as in E1); 95% bootstrap CI. Headline rule: only configs with >= 30 failures in every rate are judged; hollow = low_count. T2/T1 = 1.0 and all_ops are the E1 runs.
 

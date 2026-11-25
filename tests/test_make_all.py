@@ -70,7 +70,6 @@ def raw_data_complete() -> bool:
     return bool(markers) and all((raw / (m.name.split(".")[0] + "_b00000.npz")).exists() for m in markers)
 
 
-
 def test_real_e0_macros_equal_the_committed_e0_report():
     """The six headline B values in the macros are the numbers of results/processed/E0_report.md (same seed)."""
     report = ROOT / "results" / "processed" / "E0_report.md"
@@ -279,7 +278,8 @@ def _e2e3_numbers():
             "secvar_excluding_zero": 1, "secvar_expected_by_chance": 0.3, "secvar_p_at_least_one": 0.2649, "reset_neg_min": -0.392,
             "reset_neg_max": -0.065, "reset_pos_min": 0.0636, "reset_pos_max": 0.1469, "reset_grow_series": 8, "mode_testable": 3,
             "mode_held": 3, "mode_untestable": 3, "meas_B_min": -0.7501, "meas_B_max": -0.6907, "all_B_min": -0.7907,
-            "all_B_max": -0.7020, "meas_ler_fraction_min": 0.5405, "meas_ler_fraction_max": 0.6647}
+            "all_B_max": -0.7020, "meas_ler_fraction_min": 0.5405, "meas_ler_fraction_max": 0.6647,
+            "steane_absB_min": 0.0062, "steane_absB_max": 0.0531}
 
 
 def test_e2e3_macros_format_the_numbers(tmp_path):
@@ -369,3 +369,36 @@ def test_real_zero_list_and_diagnostic_macros_match_independent_calculation():
     flagged = dg[(dg.set == "exact") & (dg.D_neg_excl0 == 1)]
     assert len(flagged) == 1 and abs(float(flagged.iloc[0].D) - float(o["EdiagFlagEst"].strip("$"))) < 6e-4   # same config as the diagnostics
     assert o["EdiagFallbackDSevenMax"] == f"{100 * dg[(dg.set == 'exact') & (dg.code == 'bitflip_rep_d7')].fallback_pta_table.max():.1f}"
+
+
+# ------------------------------------------------------- running-text wording of the count macros
+def test_number_words_below_ten_only():
+    assert [ma.number_word(i) for i in (0, 1, 6, 9, 10, 18)] == ["zero", "one", "six", "nine", "10", "18"]
+
+
+def test_text_macros_all_neither_and_one_of():
+    m = {"EzeroNPass": "6", "EzeroNConfigs": "6", "EoneNZeroBitflipExactNone": "18", "EoneNZeroBitflipZero": "18",
+         "EtwoNIndepHeld": "5", "EtwoNIndepTestable": "5", "EtwoVarHeld": "0", "EtwoVarN": "2", "EtwoSecK": "1", "EtwoSecN": "6",
+         "EthreeNHeld": "3", "EthreeNTestable": "3", "EoneDNegN": "2", "EmechNRuns": "8", "EoneNPairsLowCount": "12"}
+    t = ma.text_macros(m)
+    assert t["EzeroMetPhrase"] == "All six configurations" and t["EoneBitflipZeroPhrase"] == "all 18 configurations"
+    assert t["EtwoIndepHeldPhrase"] == "all five testable series" and t["EtwoVarHeldPhrase"] == "neither noise strength"
+    assert t["EtwoSecMetPhrase"] == "one of six comparisons" and t["EthreeHeldPhrase"] == "all three testable noise strengths"
+    assert t["EoneDNegNW"] == "two" and t["EmechNRunsW"] == "eight"
+    assert "EoneNPairsLowCountW" in t and t["EoneNPairsLowCountW"] == "12"          # not below ten: stays digits
+
+
+def test_text_macros_partial_counts_and_missing_inputs():
+    t = ma.text_macros({"EzeroNPass": "5", "EzeroNConfigs": "6", "EtwoVarHeld": "1", "EtwoVarN": "2", "EtwoNIndepHeld": "4", "EtwoNIndepTestable": "5"})
+    assert t["EzeroMetPhrase"] == "Five of the six configurations" and t["EtwoVarHeldPhrase"] == "one of the two noise strengths"
+    assert t["EtwoIndepHeldPhrase"] == "four of the five testable series"
+    assert "EtwoSecMetPhrase" not in t and "EthreeHeldPhrase" not in t           # inputs absent: nothing invented
+    assert ma.text_macros({"EtwoVarHeld": "2", "EtwoVarN": "2"})["EtwoVarHeldPhrase"] == "both noise strengths"
+    assert ma.text_macros({"EtwoVarHeld": "0", "EtwoVarN": "3"})["EtwoVarHeldPhrase"] == "none of the three noise strengths"
+
+
+def test_text_macros_phaseflip_interval_phrases():
+    t = ma.text_macros({"EonePhaseflipPlusNIncl": "0", "EonePhaseflipPlusN": "8", "EonePhaseflipMinusNIncl": "2", "EonePhaseflipMinusN": "10"})
+    assert t["EonePhaseflipPlusInclPhrase"] == "none of the eight configurations"
+    assert t["EonePhaseflipMinusInclPhrase"] == "two of the 10 configurations"
+

@@ -20,6 +20,8 @@
  "secvar_excluding_zero": 1,
  "secvar_expected_by_chance": 0.30000000000000004,
  "secvar_p_at_least_one": 0.2649081093750002,
+ "steane_absB_max": 0.05268222460849615,
+ "steane_absB_min": 0.0063800966377756275,
  "var_held": 0,
  "var_n": 2
 }

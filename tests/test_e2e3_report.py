@@ -161,6 +161,7 @@ def test_summary_counts_and_ranges_on_synthetic_results():
     # 8 series: bit-flip |0> (2, no failures) and bit-flip |1> at 1e-3 (not headline in this fixture) are untestable
     assert out["indep_testable"] == 5 and out["indep_untestable"] == 3 and out["indep_held"] == 5
     assert out["var_n"] == 2 and out["var_held"] == 0                       # flat B for Steane |+>
+    assert 0 <= out["steane_absB_min"] <= out["steane_absB_max"]             # |B| of the Steane |0>, |1> series
     assert out["secvar_comparisons"] == 6 and out["secvar_expected_by_chance"] == pytest.approx(0.3)
     assert out["secvar_p_at_least_one"] == pytest.approx(1 - 0.95 ** 6)
     assert out["reset_neg_min"] < out["reset_neg_max"] < 0 < out["reset_pos_min"] <= out["reset_pos_max"]

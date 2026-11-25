@@ -66,7 +66,7 @@ def test_former_hand_typed_results_are_gone_from_the_e0_e1_text():
                   "typed from the E1 report", "by 3--11", "at least 398", "Of the 54 pairs", "31 have fewer",
                   "all 18 configurations", "44" + BS + "% reduction", "nearly constant offset of $0.11$"):
         assert typed not in t, typed
-    assert "Progress draft" in t                                                 # the banner itself stays, minus the note
+    assert "Progress draft" not in t and "awaiting results" not in t             # the progress banner is gone
 
 
 def test_e2_e3_and_mechanism_sections_replace_the_placeholders():
@@ -92,12 +92,43 @@ def test_discussion_states_the_translation_argument():
     t = tex()
     disc = t[t.index(BS + "section{Discussion}"):t.index(BS + "section{Conclusion}")]
     assert "e^{-" + BS + "tau/T_1} r_z + 1 - e^{-" + BS + "tau/T_1}" in disc and "non-unital translation" in disc
-    assert "which E2 confirms" in disc and "pre-registered prediction (b) overlooked this" in disc
+    assert "which is consistent with E2" in disc and "which E2 confirms" not in disc
+    assert "pre-registered prediction (b) overlooked this" in disc
 
 
-def test_the_only_remaining_todo_is_the_repository_url():
-    todos = re.findall(re.escape(BS) + r"TODO\{([^}]*)", uncommented(tex()))
-    assert todos == ["Repository URL and tagged commit."], todos
+def test_review_fixes_figure_order_wording_and_discussion_paragraphs():
+    t = tex()
+    # figures are numbered in order of first citation: Fig. 2 (LER) is cited before Fig. 3 (B), and the floats appear in that order
+    assert t.index(BS + "ref{fig:ler}") < t.index(BS + "ref{fig:ball}")
+    assert t.index(BS + "label{fig:ler}") < t.index(BS + "label{fig:ball}") and t.count(BS + "ref{fig:ler}") == 1
+    # E2: the independence test is non-trivial for one series only (the Steane |B| values come from macros, not typed)
+    assert "non-trivial only for the bit-flip code in" in t and BS + "EtwoSteaneAbsBMin" in t and BS + "EtwoSteaneAbsBMax" in t
+    # the 49 vs 47 headline counts are explained where 49 first appears (the decoder-effect paragraph)
+    assert "more than the " + BS + "EoneNPairsHeadline{} used for $B$" in t and "exact test set only" in t
+    # count phrases come from macros (all six / neither / one of six), not from 'N of M' digit pairs
+    for m in ("EzeroMetPhrase", "EoneBitflipZeroPhrase", "EtwoIndepHeldPhrase", "EtwoVarHeldPhrase", "EtwoSecMetPhrase", "EthreeHeldPhrase"):
+        assert BS + m in t, m
+    assert not re.search(re.escape(BS) + r"E[A-Za-z]+\{\} of (the )?" + re.escape(BS) + r"E[A-Za-z]+\{\}", uncommented(t))
+    # the Discussion 'Mechanism' text is split into separate paragraphs
+    disc = t[t.index(BS + "section{Discussion}"):t.index(BS + "section{Conclusion}")]
+    for head in ("Mechanism.", "Populations and scaling.", "Phase-flip codes.", "Steane code."):
+        assert BS + "emph{" + head + "}" in disc, head
+    paras = [p for p in disc.split("\n\n") if p.strip()]
+    assert len(paras) >= 9 and max(len(p) for p in paras) < 3200
+
+
+def test_author_email_is_the_current_address():
+    t = tex()
+    block = t[t.index(BS + "author{"):t.index(BS + "maketitle")]
+    assert sorted(re.findall(r"[\w.]+@[\w.]+", block)) == ["mailtovishwa17@gmail.com", "ranjithdr.kumar@gmail.com"]   # exactly the two current addresses
+    assert BS + "IEEEauthorblockN{Vishwa Duraipandiyan}" in t
+
+
+def test_code_availability_and_the_only_remaining_todo():
+    t = tex()
+    assert BS + "url{https://github.com/vishdoubleua/pta-thermal-qec-public}" in t and BS + "usepackage{url}" in t
+    todos = re.findall(re.escape(BS) + r"TODO\{([^}]*)", uncommented(t))
+    assert todos == ["Submission tag: add the tagged commit."], todos
 
 
 def test_hou_and_ravi_version_two_is_cited_with_the_stabilizer_sign_result():

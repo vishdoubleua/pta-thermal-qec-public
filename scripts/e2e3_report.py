@@ -176,6 +176,9 @@ def summary(results, n_boot=N_BOOT) -> dict:
     out["indep_testable"] = sum(v is not None for v in ind)
     out["indep_held"] = sum(v is True for v in ind)
     out["indep_untestable"] = sum(v is None for v in ind)
+    # |B| of the Steane |0> and |1> series over all T2/T1 (headline configs only): shows how little the independence test can detect
+    sb = [abs(v["B"].estimate) for st in ("0", "1") for lam in LAMS for v in series_of(results, "steane", st, lam).values() if v["headline"]]
+    out["steane_absB_min"], out["steane_absB_max"] = min(sb), max(sb)
     var = [primary_variation(series_of(results, "steane", "+", lam))[0] for lam in LAMS]
     out["var_n"], out["var_held"] = sum(v is not None for v in var), sum(v is True for v in var)
     rows = [row for lam in LAMS for row in secondary_variation(series_of(results, "steane", "+", lam), n_boot)[1]]
