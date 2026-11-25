@@ -1,0 +1,80 @@
+# pta-thermal-qec
+
+Code, configurations and processed results for the study
+
+**"Circuit-Level Evaluation of the Pauli Twirling Approximation for Thermal Relaxation Noise in Low-Distance Quantum Error-Correcting Codes"**
+
+Quantum error correction is routinely simulated with Pauli noise because stabilizer simulators handle it efficiently, but thermal relaxation is not a Pauli channel. This project simulates bit-flip and phase-flip repetition codes (distance 3 to 7) and the Steane [[7,1,3]] code at circuit level under the exact zero-temperature thermal-relaxation channel and under its Pauli twirling approximation (PTA), using identical noise placement. Each configuration is decoded by two lookup-table decoders that differ only in whether they were trained on PTA or on exact-noise samples. This separates the error that comes from the approximate *channel* (channel effect, B) from the error that comes from a *decoder* that assumes Pauli noise (decoder effect, D). Experiments E0 to E3 cover validation against an exact density-matrix reference, a sweep of the noise strength, a sweep of T2/T1, and the placement of noise (all operations or measurement only); an exploratory check tests where the state dependence of the effect arises. Conventions and definitions are in [`docs/conventions.md`](docs/conventions.md); the decisions, pre-registered predictions and their outcomes are logged in [`docs/decisions.md`](docs/decisions.md).
+
+## Installation
+
+Python 3.11 (developed with 3.11.9), CPU only.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+The requirements are pinned (Qiskit 2.6.2, Qiskit Aer 0.18.4, Stim 1.16.0, PyMatching 2.4.0, NumPy, SciPy, pandas, Matplotlib, PyYAML, pytest).
+
+## Running the tests
+
+```bash
+python -m pytest              # default suite (several minutes)
+python -m pytest -m slow      # long statistical-equivalence tests (>= 5e4 Aer shots each)
+```
+
+The raw syndrome data are not distributed (see below), so the few tests that recompute results from them skip themselves when `results/raw/*.npz` is absent.
+
+## Reproducing the tables and figures
+
+Raw syndrome histories (`results/raw/*.npz`, about 250 MB) are not stored in the repository; they are regenerated from the configurations and fixed seeds. The configuration rows (`results/raw/runs.csv`, `*.done.json`) and the processed summaries (`results/processed/`) are included. Values in the git_commit column of runs.csv refer to the development repository and are recorded for provenance.
+
+1. **Simulate** (resumable: completed configurations are skipped; the times are for an Intel Core 5 210H laptop CPU):
+   ```bash
+   python scripts/run_experiment.py --dry-run                      # list configurations and the worst-case time
+   python scripts/run_experiment.py --experiments E2 --code steane --channel exact pta --t2-over-t1 2.0 --noise-mode all_ops   # E0 (shared with E2), about 3 h
+   python scripts/e1_campaign.py                                   # E1, about 17 h
+   python scripts/e1_campaign.py --experiments E2 E3 --limit-hours 30   # E2 and E3, about 15 h
+   python scripts/mechanism_check.py                               # exploratory mechanism check, about 15 min
+   ```
+2. **Reports** (decode the saved batches and write `results/processed/`):
+   ```bash
+   python scripts/e0_report.py
+   python scripts/diagnostics.py
+   python scripts/e1_report.py          # run after diagnostics.py: it quotes the fallback fractions
+   python scripts/e2e3_report.py
+   python scripts/mutation_check.py && python scripts/mutation_check_decoders.py
+   ```
+3. **Figures and macros**:
+   ```bash
+   python scripts/make_all.py
+   ```
+   writes the vector figures in `figures/` and the LaTeX macro file `paper/generated/results_macros.tex` with every headline number. If a manuscript source is present in `paper/main.tex`, it also compiles it (with Tectonic if installed) and builds an Overleaf archive; this step is skipped otherwise.
+
+## Repository layout
+
+```
+src/               library code: noise.py, timing.py, config.py, codes/, scheduler.py, simulator.py,
+                   runner.py, campaign.py, decoders/, stats.py, notes.py
+experiments/configs/   one YAML per experiment (E0-E3) plus common.yaml
+scripts/           run_experiment.py, e1_campaign.py, pilot.py, the report scripts, make_all.py, mutation checks
+analysis/          figure code (e1_figures.py)
+tests/             unit, regression and statistical tests; tests/exact_dm.py is an independent density-matrix reference
+results/raw/       runs.csv, per-configuration .done.json markers, pilot.json (the .npz data are not included)
+results/processed/ reports and summary tables (E0, E1, E2/E3, diagnostics, mechanism check, mutation summary)
+results/logs/      progress logs of the campaigns
+figures/           vector PDF figures
+docs/              conventions.md (definitions) and decisions.md (decision and pre-registration log)
+```
+
+## Citation
+
+If you use this code, please cite the repository (see [`CITATION.cff`](CITATION.cff)) and the paper:
+
+> *Citation to be added after publication.*
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).

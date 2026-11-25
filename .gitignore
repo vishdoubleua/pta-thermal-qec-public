@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# large syndrome data (regenerable from configs + seeds)
+results/raw/*.npz
+
+# exact density-matrix reference cache (regenerable)
+tests/.exact_dm_cache/
+
+# local tools (Tectonic) and LaTeX build output
+.tools/
+paper/build/
+dist/

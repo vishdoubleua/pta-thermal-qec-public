@@ -1,0 +1,256 @@
+{
+  "bitflip_rep_d5|1|0.008": {
+    "code": "bitflip_rep_d5",
+    "state": "1",
+    "lam": 0.008,
+    "n_train": 500000,
+    "n_test": 100000,
+    "baseline": "train",
+    "per_training_seed": {
+      "train": {
+        "decoder_effect": {
+          "estimate": 0.2378606088287891,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.22818132904215768,
+            0.24774458674029948
+          ],
+          "half_width": 0.009781628849070897,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 8380,
+            "n": 100000,
+            "p": 0.0838,
+            "wilson95": [
+              0.08209857068139532,
+              0.08553340439351882
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 4846,
+            "n": 100000,
+            "p": 0.04846,
+            "wilson95": [
+              0.04714633340246883,
+              0.04980835671124268
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "pta_table_ler": 0.0838,
+        "pta_table_wilson95": [
+          0.08209857068139532,
+          0.08553340439351882
+        ],
+        "exact_table_ler": 0.04846,
+        "exact_table_wilson95": [
+          0.04714633340246883,
+          0.04980835671124268
+        ],
+        "pta_histories": 11966,
+        "exact_histories": 9150,
+        "fallback_pta_table": 0.01496,
+        "fallback_exact_table": 0.00757
+      },
+      "train2": {
+        "decoder_effect": {
+          "estimate": 0.23491241885748168,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.2254250949921872,
+            0.2447508346413472
+          ],
+          "half_width": 0.009662869824579992,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 8313,
+            "n": 100000,
+            "p": 0.08313,
+            "wilson95": [
+              0.08143484965341474,
+              0.08485717689507025
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 4840,
+            "n": 100000,
+            "p": 0.0484,
+            "wilson95": [
+              0.04708711784800114,
+              0.049747576875283875
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "pta_table_ler": 0.08313,
+        "pta_table_wilson95": [
+          0.08143484965341474,
+          0.08485717689507025
+        ],
+        "exact_table_ler": 0.0484,
+        "exact_table_wilson95": [
+          0.04708711784800114,
+          0.049747576875283875
+        ],
+        "pta_histories": 11927,
+        "exact_histories": 9135,
+        "fallback_pta_table": 0.01492,
+        "fallback_exact_table": 0.00933
+      }
+    },
+    "changes": {
+      "train2": {
+        "change": -0.002948189971307358,
+        "change_ci95_test_noise_only": [
+          -0.008959138876316108,
+          0.002884786500898462
+        ],
+        "baseline_half_width": 0.009781628849070897,
+        "abs_change_over_baseline_half_width": 0.3014007193277825,
+        "new_effect_inside_baseline_ci": true,
+        "n_undefined_replicates": 0,
+        "effect_baseline": 0.2378606088287891,
+        "effect_new": 0.23491241885748168
+      }
+    }
+  },
+  "steane|0|0.008": {
+    "code": "steane",
+    "state": "0",
+    "lam": 0.008,
+    "n_train": 500000,
+    "n_test": 100000,
+    "baseline": "train",
+    "per_training_seed": {
+      "train": {
+        "decoder_effect": {
+          "estimate": 0.00959011771158218,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.006768226925573082,
+            0.01245538148124432
+          ],
+          "half_width": 0.002843577277835619,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 33608,
+            "n": 100000,
+            "p": 0.33608,
+            "wilson95": [
+              0.333158641227724,
+              0.3390139521271053
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 32874,
+            "n": 100000,
+            "p": 0.32874,
+            "wilson95": [
+              0.32583510729914955,
+              0.33165804996017245
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "pta_table_ler": 0.33608,
+        "pta_table_wilson95": [
+          0.333158641227724,
+          0.3390139521271053
+        ],
+        "exact_table_ler": 0.32874,
+        "exact_table_wilson95": [
+          0.32583510729914955,
+          0.33165804996017245
+        ],
+        "pta_histories": 4095,
+        "exact_histories": 4083,
+        "fallback_pta_table": 0.00695,
+        "fallback_exact_table": 0.01091
+      },
+      "train2": {
+        "decoder_effect": {
+          "estimate": 0.009076467745484016,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.006174127173246663,
+            0.011956323358547868
+          ],
+          "half_width": 0.0028910980926506024,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 33555,
+            "n": 100000,
+            "p": 0.33555,
+            "wilson95": [
+              0.33262980350989596,
+              0.33848283056283274
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 32861,
+            "n": 100000,
+            "p": 0.32861,
+            "wilson95": [
+              0.32570540615003546,
+              0.33152776109669585
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "pta_table_ler": 0.33555,
+        "pta_table_wilson95": [
+          0.33262980350989596,
+          0.33848283056283274
+        ],
+        "exact_table_ler": 0.32861,
+        "exact_table_wilson95": [
+          0.32570540615003546,
+          0.33152776109669585
+        ],
+        "pta_histories": 4094,
+        "exact_histories": 4085,
+        "fallback_pta_table": 0.00838,
+        "fallback_exact_table": 0.00986
+      }
+    },
+    "changes": {
+      "train2": {
+        "change": -0.0005136499660981647,
+        "change_ci95_test_noise_only": [
+          -0.0036193389592378963,
+          0.0026151761111329087
+        ],
+        "baseline_half_width": 0.002843577277835619,
+        "abs_change_over_baseline_half_width": 0.1806351352227459,
+        "new_effect_inside_baseline_ci": true,
+        "n_undefined_replicates": 0,
+        "effect_baseline": 0.00959011771158218,
+        "effect_new": 0.009076467745484016
+      }
+    }
+  }
+}

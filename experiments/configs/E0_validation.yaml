@@ -1,0 +1,24 @@
+# E0: validation gate. Nothing in E1-E3 runs until these pass.
+experiment: E0
+single_qubit:
+  # Circuit-level check: Step 2 channel results reproduced through the full simulator path.
+  lambda_grid: [1.0e-3, 4.0e-3, 8.0e-3]
+  t2_over_t1: [0.5, 1.0, 1.5, 2.0]
+  channels: [exact, pta]
+steane_reproduction:
+  # Qualitative reproduction of Gutierrez & Brown, Phys. Rev. A 91, 022335 (2015):
+  # PTA accurate after error correction for amplitude damping, within an order of magnitude.
+  code: steane
+  states: ["0"]
+  lambda_grid: [5.0e-4, 1.0e-3, 2.0e-3, 4.0e-3]
+  t2_over_t1: [2.0]        # T2 = 2*T1 -> pure amplitude damping (p_phi = 0)
+  channels: [exact, pta]
+  tolerance_decades: 1.0
+stim_crosscheck:
+  enabled: true            # optional; T2 <= T1 only (exact Clifford+reset decomposition)
+  code: bitflip_rep_d3
+  states: ["0"]
+  lambda_grid: [1.0e-3, 4.0e-3]
+  t2_over_t1: [0.5, 1.0]
+  channels: [exact]
+  require_agreement_within_ci: true

@@ -1,0 +1,11 @@
+# Python 3.11 (3.11.9). Top-level packages pinned from the working venv.
+qiskit==2.6.2
+qiskit-aer==0.18.4
+stim==1.16.0
+pymatching==2.4.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+matplotlib==3.11.2
+pyyaml==6.0.4
+pytest==9.2.0

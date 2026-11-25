@@ -1,0 +1,13 @@
+{
+  "configs_total": 46,
+  "configs_done_this_run": 43,
+  "configs_todo": 3,
+  "elapsed_h": 8.106611387928327,
+  "dry_run_estimate_done_h": 14.182396548616477,
+  "dry_run_estimate_todo_h": 1.204291541667241,
+  "actual_over_estimate": 0.5715967227498757,
+  "projected_remaining_h": 0.6883690984523904,
+  "projected_total_h": 8.794980486380718,
+  "paused": false,
+  "limit_h": 40.0
+}

@@ -1,0 +1,10 @@
+experiment: E2
+noise_mode: all_ops
+codes:
+  bitflip_rep_d5: {states: ["0", "1"]}
+  steane:         {states: ["0", "1", "+"]}
+lambda_grid: [1.0e-3, 4.0e-3]       # overrides common.yaml
+t2_over_t1: [0.5, 1.0, 1.5, 2.0]
+channels: [exact, pta]
+extra_channels:                      # reset approximation (Garner Eq. 30)
+  reset: {t2_over_t1: [1.5, 2.0]}

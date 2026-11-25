@@ -1,0 +1,852 @@
+{
+  "n_train": 500000,
+  "n_test": 100000,
+  "n_boot": 4000,
+  "repetition": {
+    "bitflip_rep_d3|1|0.008": {
+      "n_train": 500000,
+      "n_test": 100000,
+      "reference": "pauli-prior (PyMatching, PTA DEM)",
+      "pta_table_histories": 254,
+      "exact_table_histories": 249,
+      "test_exact": {
+        "pta_table": {
+          "failures": 15205,
+          "shots": 100000,
+          "ler": 0.15205,
+          "wilson95": [
+            0.14983787446183114,
+            0.15428885722321536
+          ],
+          "fallback_fraction": 2e-05
+        },
+        "exact_table": {
+          "failures": 10789,
+          "shots": 100000,
+          "ler": 0.10789,
+          "wilson95": [
+            0.10598217910334684,
+            0.10982794522780304
+          ],
+          "fallback_fraction": 5e-05
+        },
+        "reference": {
+          "failures": 16427,
+          "shots": 100000,
+          "ler": 0.16427,
+          "wilson95": [
+            0.16198643729456097,
+            0.16657935557401404
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "test_pta": {
+        "pta_table": {
+          "failures": 5203,
+          "shots": 100000,
+          "ler": 0.05203,
+          "wilson95": [
+            0.05067063920949475,
+            0.053423776634592905
+          ],
+          "fallback_fraction": 6e-05
+        },
+        "exact_table": {
+          "failures": 14334,
+          "shots": 100000,
+          "ler": 0.14334,
+          "wilson95": [
+            0.1411818178759476,
+            0.14552558296552012
+          ],
+          "fallback_fraction": 0.00036
+        },
+        "reference": {
+          "failures": 5769,
+          "shots": 100000,
+          "ler": 0.05769,
+          "wilson95": [
+            0.05626182716515694,
+            0.05915215384249627
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "effects": {
+        "channel_effect_B": {
+          "estimate": -0.46573259858411437,
+          "flag": null,
+          "paired": false,
+          "n_boot": 4000,
+          "ci95": [
+            -0.479223691879485,
+            -0.45288937894618064
+          ],
+          "half_width": 0.013167156466652175,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 5203,
+            "n": 100000,
+            "p": 0.05203,
+            "wilson95": [
+              0.05067063920949475,
+              0.053423776634592905
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 15205,
+            "n": 100000,
+            "p": 0.15205,
+            "wilson95": [
+              0.14983787446183114,
+              0.15428885722321536
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect": {
+          "estimate": 0.14900523138278307,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.14299835860713317,
+            0.1553116717915104
+          ],
+          "half_width": 0.006156656592188614,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 15205,
+            "n": 100000,
+            "p": 0.15205,
+            "wilson95": [
+              0.14983787446183114,
+              0.15428885722321536
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 10789,
+            "n": 100000,
+            "p": 0.10789,
+            "wilson95": [
+              0.10598217910334684,
+              0.10982794522780304
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect_unpaired_halfwidth_for_comparison": 0.010100439280843004
+      }
+    },
+    "bitflip_rep_d5|1|0.008": {
+      "n_train": 500000,
+      "n_test": 100000,
+      "reference": "pauli-prior (PyMatching, PTA DEM)",
+      "pta_table_histories": 11966,
+      "exact_table_histories": 9150,
+      "test_exact": {
+        "pta_table": {
+          "failures": 8380,
+          "shots": 100000,
+          "ler": 0.0838,
+          "wilson95": [
+            0.08209857068139532,
+            0.08553340439351882
+          ],
+          "fallback_fraction": 0.01496
+        },
+        "exact_table": {
+          "failures": 4846,
+          "shots": 100000,
+          "ler": 0.04846,
+          "wilson95": [
+            0.04714633340246883,
+            0.04980835671124268
+          ],
+          "fallback_fraction": 0.00757
+        },
+        "reference": {
+          "failures": 8376,
+          "shots": 100000,
+          "ler": 0.08376,
+          "wilson95": [
+            0.08205894462430639,
+            0.08549303352365674
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "test_pta": {
+        "pta_table": {
+          "failures": 1668,
+          "shots": 100000,
+          "ler": 0.01668,
+          "wilson95": [
+            0.01590459604063846,
+            0.01749253561050881
+          ],
+          "fallback_fraction": 0.01088
+        },
+        "exact_table": {
+          "failures": 6965,
+          "shots": 100000,
+          "ler": 0.06965,
+          "wilson95": [
+            0.06808874787439152,
+            0.07124431429160873
+          ],
+          "fallback_fraction": 0.03154
+        },
+        "reference": {
+          "failures": 1666,
+          "shots": 100000,
+          "ler": 0.01666,
+          "wilson95": [
+            0.01588506460925787,
+            0.017472068578413907
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "effects": {
+        "channel_effect_B": {
+          "estimate": -0.7010479723285565,
+          "flag": null,
+          "paired": false,
+          "n_boot": 4000,
+          "ci95": [
+            -0.7238854925121194,
+            -0.6784686757096781
+          ],
+          "half_width": 0.02270840840122068,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 1668,
+            "n": 100000,
+            "p": 0.01668,
+            "wilson95": [
+              0.01590459604063846,
+              0.01749253561050881
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 8380,
+            "n": 100000,
+            "p": 0.0838,
+            "wilson95": [
+              0.08209857068139532,
+              0.08553340439351882
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect": {
+          "estimate": 0.2378606088287891,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.22791551883430622,
+            0.24775294625040764
+          ],
+          "half_width": 0.009918713708050711,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 8380,
+            "n": 100000,
+            "p": 0.0838,
+            "wilson95": [
+              0.08209857068139532,
+              0.08553340439351882
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 4846,
+            "n": 100000,
+            "p": 0.04846,
+            "wilson95": [
+              0.04714633340246883,
+              0.04980835671124268
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect_unpaired_halfwidth_for_comparison": 0.014678109107340145
+      }
+    },
+    "phaseflip_rep_d3|+|0.008": {
+      "n_train": 500000,
+      "n_test": 100000,
+      "reference": "pauli-prior (PyMatching, PTA DEM)",
+      "pta_table_histories": 255,
+      "exact_table_histories": 249,
+      "test_exact": {
+        "pta_table": {
+          "failures": 3486,
+          "shots": 100000,
+          "ler": 0.03486,
+          "wilson95": [
+            0.03374088903035761,
+            0.03601484592001616
+          ],
+          "fallback_fraction": 4e-05
+        },
+        "exact_table": {
+          "failures": 3122,
+          "shots": 100000,
+          "ler": 0.03122,
+          "wilson95": [
+            0.03015998094375917,
+            0.03231603365407419
+          ],
+          "fallback_fraction": 8e-05
+        },
+        "reference": {
+          "failures": 4214,
+          "shots": 100000,
+          "ler": 0.04214,
+          "wilson95": [
+            0.04091226671482667,
+            0.04340290894062787
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "test_pta": {
+        "pta_table": {
+          "failures": 5868,
+          "shots": 100000,
+          "ler": 0.05868,
+          "wilson95": [
+            0.05724020976128761,
+            0.060153695188402696
+          ],
+          "fallback_fraction": 8e-05
+        },
+        "exact_table": {
+          "failures": 6042,
+          "shots": 100000,
+          "ler": 0.06042,
+          "wilson95": [
+            0.05896007305999763,
+            0.06191369821206089
+          ],
+          "fallback_fraction": 0.00045
+        },
+        "reference": {
+          "failures": 6463,
+          "shots": 100000,
+          "ler": 0.06463,
+          "wilson95": [
+            0.06312275995172223,
+            0.06617068788192834
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "effects": {
+        "channel_effect_B": {
+          "estimate": 0.2261627223972707,
+          "flag": null,
+          "paired": false,
+          "n_boot": 4000,
+          "ci95": [
+            0.20853880142600908,
+            0.2441057903097285
+          ],
+          "half_width": 0.017783494441859712,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 5868,
+            "n": 100000,
+            "p": 0.05868,
+            "wilson95": [
+              0.05724020976128761,
+              0.060153695188402696
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 3486,
+            "n": 100000,
+            "p": 0.03486,
+            "wilson95": [
+              0.03374088903035761,
+              0.03601484592001616
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect": {
+          "estimate": 0.047894484047575715,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.03987151203769228,
+            0.056281450548733014
+          ],
+          "half_width": 0.008204969255520368,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 3486,
+            "n": 100000,
+            "p": 0.03486,
+            "wilson95": [
+              0.03374088903035761,
+              0.03601484592001616
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 3122,
+            "n": 100000,
+            "p": 0.03122,
+            "wilson95": [
+              0.03015998094375917,
+              0.03231603365407419
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect_unpaired_halfwidth_for_comparison": 0.02050216852186813
+      }
+    }
+  },
+  "steane": {
+    "0|0.001": {
+      "n_train": 500000,
+      "n_test": 100000,
+      "reference": "textbook (final-readout Hamming)",
+      "pta_table_histories": 1372,
+      "exact_table_histories": 1122,
+      "test_exact": {
+        "pta_table": {
+          "failures": 2265,
+          "shots": 100000,
+          "ler": 0.02265,
+          "wilson95": [
+            0.02174600985641385,
+            0.02359066314216918
+          ],
+          "fallback_fraction": 0.00087
+        },
+        "exact_table": {
+          "failures": 2161,
+          "shots": 100000,
+          "ler": 0.02161,
+          "wilson95": [
+            0.020726985059640896,
+            0.02252976783821631
+          ],
+          "fallback_fraction": 0.00071
+        },
+        "reference": {
+          "failures": 3273,
+          "shots": 100000,
+          "ler": 0.03273,
+          "wilson95": [
+            0.031645028992562836,
+            0.03385086959767052
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "test_pta": {
+        "pta_table": {
+          "failures": 2237,
+          "shots": 100000,
+          "ler": 0.02237,
+          "wilson95": [
+            0.021471605535868115,
+            0.023305088974057964
+          ],
+          "fallback_fraction": 0.00154
+        },
+        "exact_table": {
+          "failures": 2286,
+          "shots": 100000,
+          "ler": 0.02286,
+          "wilson95": [
+            0.02195183732298572,
+            0.023804819542090027
+          ],
+          "fallback_fraction": 0.00177
+        },
+        "reference": {
+          "failures": 3195,
+          "shots": 100000,
+          "ler": 0.03195,
+          "wilson95": [
+            0.030877837065075416,
+            0.03305812144961357
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "effects": {
+        "channel_effect_B": {
+          "estimate": -0.005402222252220995,
+          "flag": null,
+          "paired": false,
+          "n_boot": 4000,
+          "ci95": [
+            -0.030441960683209042,
+            0.0187467378025654
+          ],
+          "half_width": 0.02459434924288722,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 2237,
+            "n": 100000,
+            "p": 0.02237,
+            "wilson95": [
+              0.021471605535868115,
+              0.023305088974057964
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 2265,
+            "n": 100000,
+            "p": 0.02265,
+            "wilson95": [
+              0.02174600985641385,
+              0.02359066314216918
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect": {
+          "estimate": 0.0204134394656093,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.013005544039987786,
+            0.028256759563426007
+          ],
+          "half_width": 0.00762560776171911,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 2265,
+            "n": 100000,
+            "p": 0.02265,
+            "wilson95": [
+              0.02174600985641385,
+              0.02359066314216918
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 2161,
+            "n": 100000,
+            "p": 0.02161,
+            "wilson95": [
+              0.020726985059640896,
+              0.02252976783821631
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect_unpaired_halfwidth_for_comparison": 0.025306266024763286
+      },
+      "supplementary_all_stabilisers": {
+        "histories": {
+          "pta_table": 11020,
+          "exact_table": 8514
+        },
+        "test_exact": {
+          "pta_table": {
+            "failures": 1981,
+            "shots": 100000,
+            "ler": 0.01981,
+            "wilson95": [
+              0.01896459994192989,
+              0.020692291243132616
+            ],
+            "fallback_fraction": 0.00953
+          },
+          "exact_table": {
+            "failures": 1924,
+            "shots": 100000,
+            "ler": 0.01924,
+            "wilson95": [
+              0.018406886804578193,
+              0.020110048171432658
+            ],
+            "fallback_fraction": 0.01017
+          }
+        },
+        "test_pta": {
+          "pta_table": {
+            "failures": 2016,
+            "shots": 100000,
+            "ler": 0.02016,
+            "wilson95": [
+              0.01930714802584252,
+              0.02104971627004118
+            ],
+            "fallback_fraction": 0.01388
+          },
+          "exact_table": {
+            "failures": 2208,
+            "shots": 100000,
+            "ler": 0.02208,
+            "wilson95": [
+              0.021187440643263673,
+              0.0230092761462677
+            ],
+            "fallback_fraction": 0.0191
+          }
+        },
+        "effects": {
+          "channel_effect_B": {
+            "estimate": 0.007606052234940574,
+            "flag": null,
+            "paired": false,
+            "n_boot": 4000,
+            "ci95": [
+              -0.01890844431632736,
+              0.03328885000107711
+            ],
+            "half_width": 0.026098647158702235,
+            "open_ended": false,
+            "n_zero_x": 0,
+            "n_zero_y": 0,
+            "n_both_zero": 0,
+            "x": {
+              "k": 2016,
+              "n": 100000,
+              "p": 0.02016,
+              "wilson95": [
+                0.01930714802584252,
+                0.02104971627004118
+              ],
+              "wilson_upper_if_zero": null
+            },
+            "y": {
+              "k": 1981,
+              "n": 100000,
+              "p": 0.01981,
+              "wilson95": [
+                0.01896459994192989,
+                0.020692291243132616
+              ],
+              "wilson_upper_if_zero": null
+            }
+          },
+          "decoder_effect": {
+            "estimate": 0.012679407836752952,
+            "flag": null,
+            "paired": true,
+            "n_boot": 4000,
+            "ci95": [
+              0.00358923102344379,
+              0.021602281516721864
+            ],
+            "half_width": 0.009006525246639037,
+            "open_ended": false,
+            "n_zero_x": 0,
+            "n_zero_y": 0,
+            "n_both_zero": 0,
+            "x": {
+              "k": 1981,
+              "n": 100000,
+              "p": 0.01981,
+              "wilson95": [
+                0.01896459994192989,
+                0.020692291243132616
+              ],
+              "wilson_upper_if_zero": null
+            },
+            "y": {
+              "k": 1924,
+              "n": 100000,
+              "p": 0.01924,
+              "wilson95": [
+                0.018406886804578193,
+                0.020110048171432658
+              ],
+              "wilson_upper_if_zero": null
+            }
+          },
+          "decoder_effect_unpaired_halfwidth_for_comparison": 0.026679803576484303
+        }
+      }
+    },
+    "0|0.008": {
+      "n_train": 500000,
+      "n_test": 100000,
+      "reference": "textbook (final-readout Hamming)",
+      "pta_table_histories": 4095,
+      "exact_table_histories": 4083,
+      "test_exact": {
+        "pta_table": {
+          "failures": 33608,
+          "shots": 100000,
+          "ler": 0.33608,
+          "wilson95": [
+            0.333158641227724,
+            0.3390139521271053
+          ],
+          "fallback_fraction": 0.00695
+        },
+        "exact_table": {
+          "failures": 32874,
+          "shots": 100000,
+          "ler": 0.32874,
+          "wilson95": [
+            0.32583510729914955,
+            0.33165804996017245
+          ],
+          "fallback_fraction": 0.01091
+        },
+        "reference": {
+          "failures": 37558,
+          "shots": 100000,
+          "ler": 0.37558,
+          "wilson95": [
+            0.37258333752543515,
+            0.37858622119350016
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "test_pta": {
+        "pta_table": {
+          "failures": 34951,
+          "shots": 100000,
+          "ler": 0.34951,
+          "wilson95": [
+            0.3465605548115525,
+            0.3524710067670728
+          ],
+          "fallback_fraction": 0.01101
+        },
+        "exact_table": {
+          "failures": 35574,
+          "shots": 100000,
+          "ler": 0.35574,
+          "wilson95": [
+            0.3527784055534577,
+            0.35871267739778484
+          ],
+          "fallback_fraction": 0.02188
+        },
+        "reference": {
+          "failures": 38372,
+          "shots": 100000,
+          "ler": 0.38372,
+          "wilson95": [
+            0.3807105136368412,
+            0.3867384197166212
+          ],
+          "fallback_fraction": 0.0
+        }
+      },
+      "effects": {
+        "channel_effect_B": {
+          "estimate": 0.017016937539431006,
+          "flag": null,
+          "paired": false,
+          "n_boot": 4000,
+          "ci95": [
+            0.011668466253266811,
+            0.02213396053493023
+          ],
+          "half_width": 0.005232747140831709,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 34951,
+            "n": 100000,
+            "p": 0.34951,
+            "wilson95": [
+              0.3465605548115525,
+              0.3524710067670728
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 33608,
+            "n": 100000,
+            "p": 0.33608,
+            "wilson95": [
+              0.333158641227724,
+              0.3390139521271053
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect": {
+          "estimate": 0.00959011771158218,
+          "flag": null,
+          "paired": true,
+          "n_boot": 4000,
+          "ci95": [
+            0.006780671274268806,
+            0.01251258359988905
+          ],
+          "half_width": 0.0028659561628101224,
+          "open_ended": false,
+          "n_zero_x": 0,
+          "n_zero_y": 0,
+          "n_both_zero": 0,
+          "x": {
+            "k": 33608,
+            "n": 100000,
+            "p": 0.33608,
+            "wilson95": [
+              0.333158641227724,
+              0.3390139521271053
+            ],
+            "wilson_upper_if_zero": null
+          },
+          "y": {
+            "k": 32874,
+            "n": 100000,
+            "p": 0.32874,
+            "wilson95": [
+              0.32583510729914955,
+              0.33165804996017245
+            ],
+            "wilson_upper_if_zero": null
+          }
+        },
+        "decoder_effect_unpaired_halfwidth_for_comparison": 0.00538794846235259
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Shared settings for E1-E3 . shot_cap / training_shots set by the pilot
+# decision (tier B: results/raw/pilot.json); lambda_grid unchanged (full grid kept).
+lambda_grid: [2.5e-4, 5.0e-4, 1.0e-3, 2.0e-3, 4.0e-3, 8.0e-3]  # lambda = tau_2q / T1
+rounds: 3
+failure_target: 400       # stop when Pauli-prior decoder reaches this many failures...
+shot_cap: 500000          # ...or this many shots (Step 7 tier B)
+training_shots: 500000    # exact-noise training set for the learned decoder (Step 7 tier B)
+batch_size: 10000
+timing_ratio:             # durations in units of lambda * T1 (Garner et al.)
+  tau_1q: 0.5
+  tau_2q: 1.0
+  tau_meas: 10.0

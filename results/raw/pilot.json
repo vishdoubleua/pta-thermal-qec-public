@@ -1,0 +1,446 @@
+{
+  "written": "2026-11-23T02:28:29",
+  "status": "APPLIED -- tier B written to experiments/configs/common.yaml",
+  "lambda": 0.001,
+  "shots_per_measurement": 2000,
+  "warmup_shots": 200,
+  "machine": {
+    "cpu_count": 12,
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "versions": {
+    "qiskit": "2.6.2",
+    "qiskit_aer": "0.18.4"
+  },
+  "rates_per_code_shots_per_s": {
+    "bitflip_rep_d3|exact_mixture": 7470.0395388827565,
+    "bitflip_rep_d3|pta": 7496.44293781496,
+    "bitflip_rep_d5|exact_kraus": 10643.506396754176,
+    "bitflip_rep_d5|exact_mixture": 4336.246423685208,
+    "bitflip_rep_d5|pta": 4370.906372992149,
+    "bitflip_rep_d7|exact_mixture": 1030.7437888406655,
+    "bitflip_rep_d7|pta": 1072.0624283396814,
+    "phaseflip_rep_d3|exact_mixture": 4615.880289912796,
+    "phaseflip_rep_d3|pta": 4747.999905040868,
+    "phaseflip_rep_d5|exact_mixture": 2703.360276821568,
+    "phaseflip_rep_d5|pta": 2651.1419329927467,
+    "steane|exact_kraus": 414.2066502246097,
+    "steane|exact_mixture": 800.9496700044239,
+    "steane|pta": 812.1257851272337
+  },
+  "measurements": [
+    {
+      "code": "bitflip_rep_d3",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.2335136000001512,
+      "shots_per_s": 8564.811642656809,
+      "n_layers": 10,
+      "n_channels": 48
+    },
+    {
+      "code": "bitflip_rep_d3",
+      "state": "0",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.22944160000042757,
+      "shots_per_s": 8716.81508495527,
+      "n_layers": 10,
+      "n_channels": 48
+    },
+    {
+      "code": "bitflip_rep_d3",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.26773620000130904,
+      "shots_per_s": 7470.0395388827565,
+      "n_layers": 11,
+      "n_channels": 53
+    },
+    {
+      "code": "bitflip_rep_d3",
+      "state": "1",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.26679320000039297,
+      "shots_per_s": 7496.44293781496,
+      "n_layers": 11,
+      "n_channels": 53
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.4220375000004424,
+      "shots_per_s": 4738.915380737265,
+      "n_layers": 10,
+      "n_channels": 86
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "0",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.43474160000005213,
+      "shots_per_s": 4600.433912926115,
+      "n_layers": 10,
+      "n_channels": 86
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.46122839999952703,
+      "shots_per_s": 4336.246423685208,
+      "n_layers": 11,
+      "n_channels": 95
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "1",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.45757100000082573,
+      "shots_per_s": 4370.906372992149,
+      "n_layers": 11,
+      "n_channels": 95
+    },
+    {
+      "code": "bitflip_rep_d7",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 1.7955892999998468,
+      "shots_per_s": 1113.8404533821686,
+      "n_layers": 10,
+      "n_channels": 124
+    },
+    {
+      "code": "bitflip_rep_d7",
+      "state": "0",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 1.803825599999982,
+      "shots_per_s": 1108.7546379206615,
+      "n_layers": 10,
+      "n_channels": 124
+    },
+    {
+      "code": "bitflip_rep_d7",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 1.9403464000006352,
+      "shots_per_s": 1030.7437888406655,
+      "n_layers": 11,
+      "n_channels": 137
+    },
+    {
+      "code": "bitflip_rep_d7",
+      "state": "1",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 1.8655629999993835,
+      "shots_per_s": 1072.0624283396814,
+      "n_layers": 11,
+      "n_channels": 137
+    },
+    {
+      "code": "phaseflip_rep_d3",
+      "state": "+",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.40673339999921154,
+      "shots_per_s": 4917.225878189195,
+      "n_layers": 17,
+      "n_channels": 81
+    },
+    {
+      "code": "phaseflip_rep_d3",
+      "state": "+",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.3943061999998463,
+      "shots_per_s": 5072.200234236184,
+      "n_layers": 17,
+      "n_channels": 81
+    },
+    {
+      "code": "phaseflip_rep_d3",
+      "state": "-",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.43328680000013264,
+      "shots_per_s": 4615.880289912796,
+      "n_layers": 18,
+      "n_channels": 86
+    },
+    {
+      "code": "phaseflip_rep_d3",
+      "state": "-",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.42122999999992317,
+      "shots_per_s": 4747.999905040868,
+      "n_layers": 18,
+      "n_channels": 86
+    },
+    {
+      "code": "phaseflip_rep_d5",
+      "state": "+",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.7200973999988491,
+      "shots_per_s": 2777.40205700395,
+      "n_layers": 17,
+      "n_channels": 145
+    },
+    {
+      "code": "phaseflip_rep_d5",
+      "state": "+",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.6876283000001422,
+      "shots_per_s": 2908.5481211282117,
+      "n_layers": 17,
+      "n_channels": 145
+    },
+    {
+      "code": "phaseflip_rep_d5",
+      "state": "-",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.7398200000006909,
+      "shots_per_s": 2703.360276821568,
+      "n_layers": 18,
+      "n_channels": 154
+    },
+    {
+      "code": "phaseflip_rep_d5",
+      "state": "-",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 0.7543918999999732,
+      "shots_per_s": 2651.1419329927467,
+      "n_layers": 18,
+      "n_channels": 154
+    },
+    {
+      "code": "steane",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.381571600000825,
+      "shots_per_s": 839.7815963203907,
+      "n_layers": 40,
+      "n_channels": 514
+    },
+    {
+      "code": "steane",
+      "state": "0",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.40107960000023,
+      "shots_per_s": 832.9586407713465,
+      "n_layers": 40,
+      "n_channels": 514
+    },
+    {
+      "code": "steane",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.4970358000009583,
+      "shots_per_s": 800.9496700044239,
+      "n_layers": 41,
+      "n_channels": 527
+    },
+    {
+      "code": "steane",
+      "state": "1",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.422863199999483,
+      "shots_per_s": 825.4696344392976,
+      "n_layers": 41,
+      "n_channels": 527
+    },
+    {
+      "code": "steane",
+      "state": "+",
+      "channel": "exact",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.458096000000296,
+      "shots_per_s": 813.6378725646839,
+      "n_layers": 42,
+      "n_channels": 534
+    },
+    {
+      "code": "steane",
+      "state": "+",
+      "channel": "pta",
+      "t2_over_t1": 1.0,
+      "shots": 2000,
+      "wall_time_s": 2.462672700001349,
+      "shots_per_s": 812.1257851272337,
+      "n_layers": 42,
+      "n_channels": 534
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.5,
+      "shots": 2000,
+      "wall_time_s": 0.1879079999998794,
+      "shots_per_s": 10643.506396754176,
+      "n_layers": 10,
+      "n_channels": 86
+    },
+    {
+      "code": "bitflip_rep_d5",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.5,
+      "shots": 2000,
+      "wall_time_s": 0.12803050000002258,
+      "shots_per_s": 15621.277742410186,
+      "n_layers": 11,
+      "n_channels": 95
+    },
+    {
+      "code": "steane",
+      "state": "+",
+      "channel": "exact",
+      "t2_over_t1": 1.5,
+      "shots": 2000,
+      "wall_time_s": 4.828507699998227,
+      "shots_per_s": 414.2066502246097,
+      "n_layers": 42,
+      "n_channels": 534
+    },
+    {
+      "code": "steane",
+      "state": "0",
+      "channel": "exact",
+      "t2_over_t1": 1.5,
+      "shots": 2000,
+      "wall_time_s": 4.696203100000275,
+      "shots_per_s": 425.8759592403239,
+      "n_layers": 40,
+      "n_channels": 514
+    },
+    {
+      "code": "steane",
+      "state": "1",
+      "channel": "exact",
+      "t2_over_t1": 1.5,
+      "shots": 2000,
+      "wall_time_s": 4.765904500000033,
+      "shots_per_s": 419.6475191645124,
+      "n_layers": 41,
+      "n_channels": 527
+    }
+  ],
+  "campaign": {
+    "n_configs": 296,
+    "n_exact": 138,
+    "n_pta": 138,
+    "n_reset": 20,
+    "assumptions": [
+      "worst case: every distinct config runs to the shot cap (400-failure target never stops it)",
+      "every exact-channel config also generates `training_shots` training shots",
+      "per-code rate = minimum over states at lambda = 1e-3, T2/T1 = 1, all_ops",
+      "meas_only configs (E3) use the all_ops rate, i.e. over-estimate their cost",
+      "reset channel uses the exact-mixture rate; exact with T2/T1 > 1 uses the Kraus-form rate",
+      "configs shared between E1/E2/E3 are simulated once"
+    ]
+  },
+  "decision": {
+    "limit_hours": 60.0,
+    "tiers": [
+      {
+        "tier": "A_keep_caps",
+        "shot_cap": 2000000,
+        "training_shots": 1000000,
+        "n_configs": 296,
+        "worst_case_hours": 152.64476883337858,
+        "fits": false
+      },
+      {
+        "tier": "B_caps_5e5",
+        "shot_cap": 500000,
+        "training_shots": 500000,
+        "n_configs": 296,
+        "worst_case_hours": 45.72402304167933,
+        "fits": true
+      },
+      {
+        "tier": "C_caps_5e5_drop_lambda_2.5e-4",
+        "shot_cap": 500000,
+        "training_shots": 500000,
+        "n_configs": 260,
+        "worst_case_hours": 40.835044513899426,
+        "fits": true
+      }
+    ],
+    "decision": "B_caps_5e5",
+    "shot_cap": 500000,
+    "training_shots": 500000,
+    "lambda_grid": [
+      0.00025,
+      0.0005,
+      0.001,
+      0.002,
+      0.004,
+      0.008
+    ]
+  },
+  "applied": {
+    "when": "2026-11-23T02:42:49",
+    "approved_by": "user (tier B approved after reviewing this file)",
+    "common_yaml": {
+      "shot_cap": 500000,
+      "training_shots": 500000,
+      "lambda_grid": [
+        0.00025,
+        0.0005,
+        0.001,
+        0.002,
+        0.004,
+        0.008
+      ]
+    },
+    "channel_forms": "mixture for exact/reset with T2 <= T1; 3-operator Kraus for exact with T2 > T1; PTA Pauli mixture; no size-aware switching"
+  }
+}

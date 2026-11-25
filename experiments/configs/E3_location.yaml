@@ -1,0 +1,8 @@
+experiment: E3
+t2_over_t1: 1.0
+codes:
+  bitflip_rep_d5: {states: ["0", "1"]}
+  steane:         {states: ["0", "1", "+"]}
+# full lambda_grid inherited from common.yaml
+noise_mode: [all_ops, meas_only]
+channels: [exact, pta]
