@@ -25,13 +25,24 @@ python -m pytest              # default suite (several minutes)
 python -m pytest -m slow      # long statistical-equivalence tests (>= 5e4 Aer shots each)
 ```
 
-The raw syndrome data are not distributed (see below), so the few tests that recompute results from them skip themselves when `results/raw/*.npz` is absent.
+The raw syndrome data are not part of the repository (see [Data](#data)), so the few tests that recompute results from them skip themselves when `results/raw/*.npz` is absent; they run once the archive is extracted.
+
+## Data
+
+The raw syndrome data (`results/raw/*.npz`, about 250 MB; 21,551 batch files plus the run table, the completion markers and `pilot.json`) are archived at Zenodo: **doi:10.5281/zenodo.24537182** (<https://doi.org/10.5281/zenodo.24537182>). Download `pta-thermal-qec-raw-data.tar.gz` and `SHA256SUMS` from that record, verify the archive, and extract it **at the repository root**, before running `scripts/make_all.py`, the report scripts or the raw-data tests:
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS      # run in the folder with the downloaded files; checks the archive
+tar -xzf pta-thermal-qec-raw-data.tar.gz     # run in the repository root: creates results/raw/ and DATA_README.md
+```
+
+The archive unpacks into `results/raw/` (it overwrites the tracked `runs.csv`, `*.done.json` and `pilot.json` with identical files) and adds `DATA_README.md`, which describes the file layout, the naming by configuration hash and the contents of each `.npz` batch. After extraction, `python scripts/make_all.py` and the report scripts below decode the saved batches offline; nothing is re-simulated.
 
 ## Reproducing the tables and figures
 
-Raw syndrome histories (`results/raw/*.npz`, about 250 MB) are not stored in the repository; they are regenerated from the configurations and fixed seeds. The configuration rows (`results/raw/runs.csv`, `*.done.json`) and the processed summaries (`results/processed/`) are included. Values in the git_commit column of runs.csv refer to the development repository and are recorded for provenance.
+With the archive from the [Data](#data) section extracted, skip step 1. Alternatively the raw syndrome histories are regenerated from the configurations and fixed seeds (step 1). The configuration rows (`results/raw/runs.csv`, `*.done.json`) and the processed summaries (`results/processed/`) are included. Values in the git_commit column of runs.csv refer to the development repository and are recorded for provenance.
 
-1. **Simulate** (resumable: completed configurations are skipped; the times are for an Intel Core 5 210H laptop CPU):
+1. **Simulate** (only if you do not use the archive; resumable: completed configurations are skipped; the times are for an Intel Core 5 210H laptop CPU):
    ```bash
    python scripts/run_experiment.py --dry-run                      # list configurations and the worst-case time
    python scripts/run_experiment.py --experiments E2 --code steane --channel exact pta --t2-over-t1 2.0 --noise-mode all_ops   # E0 (shared with E2), about 3 h
