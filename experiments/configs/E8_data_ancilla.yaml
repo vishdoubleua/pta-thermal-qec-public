@@ -1,0 +1,9 @@
+# E8 (phase-1 revision, prediction P5): data-only and ancilla-only noise. Steane in Aer (this file); the bit-flip
+# codes d = 3, 5 (states 0, 1) run with the classical simulator (scripts/e8_bitflip_classical.py), same grid.
+experiment: E8
+t2_over_t1: 1.0
+noise_mode: [data_only, ancilla_only]
+codes:
+  steane: {states: ["0", "1"]}
+lambda_grid: [4.0e-3, 8.0e-3]        # overrides common.yaml
+channels: [exact, pta]

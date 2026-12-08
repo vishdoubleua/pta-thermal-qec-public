@@ -10,20 +10,41 @@ from qiskit import QuantumCircuit
 from .base import CodeCircuit, Stabilizer, assemble
 
 
+def parse_pattern(state: str, d: int) -> tuple[int, ...] | None:
+    """Stage 5 generalised preparation: state 'p' + d bits (bit i = initial value x_i of data qubit i), e.g. 'p010'.
+    Returns x, or None for the logical states '0' / '1'."""
+    if not state.startswith("p"):
+        return None
+    bits = state[1:]
+    if len(bits) != d or set(bits) - {"0", "1"}:
+        raise ValueError(f"pattern state must be 'p' followed by {d} bits, got {state!r}")
+    return tuple(int(b) for b in bits)
+
+
+def pattern_state(x) -> str:
+    return "p" + "".join(str(int(b)) for b in x)
+
+
 def bitflip_rep(d: int, state: str, rounds: int = 3, inject=(), inject_mid=()) -> CodeCircuit:
-    """Stabilisers Z_i Z_{i+1}; logical |0>=|0..0>, |1>=|1..1>; Z readout; Z_L = Z^{x d} (d odd)."""
-    if state not in ("0", "1"):
-        raise ValueError(f"bitflip_rep state must be '0' or '1', got {state!r}")
+    """Stabilisers Z_i Z_{i+1}; logical |0>=|0..0>, |1>=|1..1>; Z readout; Z_L = Z^{x d} (d odd).
+
+    Stage 5: state 'p<x>' prepares the classical pattern x (X on every data qubit with x_i = 1). It is a codeword of the
+    code with stabiliser signs (-1)^(x_i xor x_{i+1}); the two logical values are x and its complement, and the noiseless
+    logical observable (parity of all data bits) is parity(x)."""
     if d % 2 == 0:
         raise ValueError("repetition code distance must be odd")
+    x = parse_pattern(state, d)
+    if x is None and state not in ("0", "1"):
+        raise ValueError(f"bitflip_rep state must be '0', '1' or a pattern 'p<bits>', got {state!r}")
     stabs = [Stabilizer("Z", (i, i + 1)) for i in range(d - 1)]
+    ones = tuple(i for i in range(d) if x[i]) if x is not None else (tuple(range(d)) if state == "1" else ())
 
     def prep(qc: QuantumCircuit) -> None:
-        if state == "1":
-            for i in range(d):
-                qc.x(i)
+        for i in ones:
+            qc.x(i)
 
-    return assemble(f"bitflip_rep_d{d}", state, d, stabs, prep, "Z", tuple(range(d)), int(state), rounds, inject, inject_mid)
+    logical = sum(x) % 2 if x is not None else int(state)
+    return assemble(f"bitflip_rep_d{d}", state, d, stabs, prep, "Z", tuple(range(d)), logical, rounds, inject, inject_mid)
 
 
 def phaseflip_rep(d: int, state: str, rounds: int = 3, inject=(), inject_mid=()) -> CodeCircuit:

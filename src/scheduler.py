@@ -28,7 +28,8 @@ Noise placement (identical for every channel; only the channel type differs)
     layer; nothing at all acts on them after that measurement.
   * noise_mode 'all_ops': every layer; 'meas_only': only meas layers; 'no_final_readout' (EXPLORATORY, mechanism check):
     as 'all_ops' except that the final data-readout layer (the last measurement layer) carries no channel at all,
-    neither on the measured qubits nor as a measurement-window channel on idle ones.
+    neither on the measured qubits nor as a measurement-window channel on idle ones; 'data_only' / 'ancilla_only' (E8):
+    the 'all_ops' placements restricted to the data qubits / to the ancilla qubits (needs n_data).
   * Every inserted channel is an instruction labelled  noise|<layer>|<qubit>|<role>|<tau>,
     role in {post, pre_meas, idle_meas}; the label does not mention the channel type.
 """
@@ -45,7 +46,7 @@ from .codes.base import CodeCircuit
 
 KIND_OF = {"h": "1q", "x": "1q", "y": "1q", "z": "1q", "cx": "2q", "measure": "meas"}
 CHANNELS = ("exact", "pta", "reset")
-NOISE_MODES = ("all_ops", "meas_only", "no_final_readout")
+NOISE_MODES = ("all_ops", "meas_only", "no_final_readout", "data_only", "ancilla_only")
 
 
 @dataclass(frozen=True)
@@ -180,10 +181,17 @@ def retirement(layers: list[Layer]) -> dict[int, int]:
 
 
 # --------------------------------------------------------------- noise placement
-def noise_placement(layers: list[Layer], n_qubits: int, noise_mode: str = "all_ops") -> list[Placement]:
-    """Channel-independent list of (layer, qubit, role, duration), in circuit emission order."""
+def noise_placement(layers: list[Layer], n_qubits: int, noise_mode: str = "all_ops",
+                    n_data: int | None = None) -> list[Placement]:
+    """Channel-independent list of (layer, qubit, role, duration), in circuit emission order. n_data (qubits 0..n_data-1
+    are data qubits) is needed only by the E8 modes 'data_only' and 'ancilla_only'."""
     if noise_mode not in NOISE_MODES:
         raise ValueError(f"unknown noise_mode {noise_mode!r}")
+    if noise_mode in ("data_only", "ancilla_only"):
+        if n_data is None:
+            raise ValueError(f"{noise_mode} needs n_data")
+        keep = (lambda q: q < n_data) if noise_mode == "data_only" else (lambda q: q >= n_data)
+        return [pl for pl in noise_placement(layers, n_qubits, "all_ops") if keep(pl.qubit)]
     retired = retirement(layers)
     final_readout = max((L.index for L in layers if L.kind == "meas"), default=None)
     out = []
@@ -278,7 +286,7 @@ def build_noisy_circuit(cc: CodeCircuit, lam: float, channel: str | None,
     if channel is not None and channel not in CHANNELS:
         raise ValueError(f"unknown channel {channel!r}")
     layers = layerize(cc, lam, jit_1q)
-    placements = noise_placement(layers, cc.n_qubits, noise_mode)
+    placements = noise_placement(layers, cc.n_qubits, noise_mode, n_data=cc.n_data)
     by_layer: dict[int, list[Placement]] = {}
     for pl in placements:
         by_layer.setdefault(pl.layer, []).append(pl)

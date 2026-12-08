@@ -85,7 +85,9 @@ def test_real_export_contains_every_file_main_tex_references(tmp_path):
     names = ex.build_zip(out=out)
     text = MAIN.read_text(encoding="utf-8")
     graphics = ex.referenced_graphics(text)
-    assert graphics and set(names) == {"main.tex", "generated/results_macros.tex"} | {"figures/" + g for g in graphics}
+    inputs = set(ex.referenced_inputs(text))                                         # macros and the generated tables
+    assert "generated/results_macros.tex" in inputs
+    assert graphics and set(names) == {"main.tex"} | inputs | {"figures/" + g for g in graphics}
     assert ex.missing_in_zip(out) == []
     all_figures = {p.name for p in (ROOT / "figures").glob("*.pdf")}
     assert len(all_figures) > len(graphics)                                          # the repo holds more figures; only used ones ship

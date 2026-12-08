@@ -484,6 +484,14 @@ def main(argv=None) -> int:
             macros.update(e1_zero_and_diagnostic_macros())
         if MUTATION_SUMMARY.exists():
             macros.update(mutation_macros())
+        if (ROOT / "results" / "processed" / "stage5_summary.json").exists():
+            p1 = _load("phase1_macros")
+            macros.update(p1.phase1_macros())                          # Stage 2, 3, E6, E7, E8, Stage 5
+            p1.write_tables(args.out.parent)                           # generated/tab_families.tex, tab_predictions.tex
+            spec1 = importlib.util.spec_from_file_location("phase1_figures", ROOT / "analysis" / "phase1_figures.py")
+            f1 = importlib.util.module_from_spec(spec1)
+            spec1.loader.exec_module(f1)
+            print(f"wrote {len(f1.make_phase1_figures(ROOT / 'figures'))} Phase 1 figures to figures/")
         macros.update(version_macros())
         macros.update(text_macros(macros))
         spec =importlib.util.spec_from_file_location("e1_figures", ROOT / "analysis" / "e1_figures.py")

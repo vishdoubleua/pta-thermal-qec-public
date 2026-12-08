@@ -19,7 +19,7 @@ CODES = {
     "steane": (13, {"0", "1", "+"}),
 }
 CHANNELS = {"exact", "pta", "reset"}
-NOISE_MODES = {"all_ops", "meas_only", "no_final_readout"}
+NOISE_MODES = {"all_ops", "meas_only", "no_final_readout", "data_only", "ancilla_only"}
 
 
 class ConfigError(ValueError):
@@ -71,7 +71,8 @@ def load_experiment(name: str, config_dir: Path | None = None) -> dict:
     """Load an experiment YAML merged over common.yaml, and validate it."""
     d = Path(config_dir or CONFIG_DIR)
     common = load_common(d / "common.yaml")
-    files = {"E0": "E0_validation", "E1": "E1_main", "E2": "E2_t2t1", "E3": "E3_location"}
+    files = {"E0": "E0_validation", "E1": "E1_main", "E2": "E2_t2t1", "E3": "E3_location",
+             "E7": "E7_phaseflip_t2t1", "E8": "E8_data_ancilla"}
     exp = yaml.safe_load((d / f"{files[name]}.yaml").read_text())
     cfg = {**common, **exp}
     if name == "E0":

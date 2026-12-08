@@ -1,0 +1,11 @@
+# E7 (phase-1 revision, prediction P3): phase-flip T2/T1 sweep; the T2/T1 = 1.0 runs are the E1 configurations.
+experiment: E7
+noise_mode: all_ops
+codes:
+  phaseflip_rep_d3: {states: ["+", "-"]}
+  phaseflip_rep_d5: {states: ["+", "-"]}
+lambda_grid: [1.0e-3, 4.0e-3]       # overrides common.yaml
+t2_over_t1: [0.5, 1.0, 1.5, 2.0]
+channels: [exact, pta]
+extra_channels:                      # reset approximation (Garner Eq. 30)
+  reset: {t2_over_t1: [1.5, 2.0]}
