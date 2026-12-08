@@ -1,4 +1,5 @@
-"""Stage 3: post-processing of every existing configuration (no new simulation; saved batches are decoded again).
+"""Stage 3: post-processing of the configurations of E1, E2, E3 and the mechanism check (no new simulation; saved
+batches are decoded again).
 
     python scripts/stage3_postprocess.py
 
@@ -43,10 +44,16 @@ def seed_for(*key) -> int:
     return zlib.crc32(repr(key).encode()) % (2 ** 31)
 
 
+STAGE3_EXPERIMENTS = ("E1", "E2", "E3", "E4-mechanism")    # the scope logged for Stage 3; E7 and E8 are evaluated by
+                                                            # scripts/stage4_report.py
+
+
 def markers(settings):
     out = {}
     for f in settings.out_dir.glob("*.done.json"):
         m = json.loads(f.read_text())
+        if m.get("experiment") not in STAGE3_EXPERIMENTS:
+            continue
         c = campaign.CampaignConfig(m["code"], m["state"], float(m["lam"]), m["channel"], float(m["t2_over_t1"]), m["noise_mode"])
         out[c] = m
     return out
