@@ -1,0 +1,35 @@
+{
+ "n_items": 96,
+ "n_todo": 80,
+ "n_done_reused": 16,
+ "n_groups_needing_training": 32,
+ "worst_case_hours": 8.391027944444431,
+ "worst_case_test_hours": 4.5105280833334085,
+ "training_hours": 3.8804998611110224,
+ "likely_hours": 5.042821269444495,
+ "measured_rates_shots_per_s": {
+  "phaseflip_rep_d3|exact_mixture|all_ops": 4931.950184346828,
+  "phaseflip_rep_d3|pta|all_ops": 4884.748033704236,
+  "phaseflip_rep_d3|exact_kraus|all_ops": 60596.87926196523,
+  "phaseflip_rep_d5|exact_mixture|all_ops": 2745.247735957877,
+  "phaseflip_rep_d5|pta|all_ops": 2803.746702795334,
+  "phaseflip_rep_d5|exact_kraus|all_ops": 13191.141620704644,
+  "steane|exact_mixture|ancilla_only": 853.6965573148949,
+  "steane|pta|ancilla_only": 905.1632412122574,
+  "steane|exact_mixture|data_only": 865.6073219993197,
+  "steane|pta|data_only": 894.7013860308745
+ },
+ "by_experiment": {
+  "E7": 64,
+  "E8": 16
+ },
+ "pilot_reference_rates": {
+  "phaseflip_rep_d3|exact_mixture": 4615.880289912796,
+  "phaseflip_rep_d3|pta": 4747.999905040868,
+  "phaseflip_rep_d5|exact_mixture": 2703.360276821568,
+  "phaseflip_rep_d5|pta": 2651.1419329927467,
+  "steane|exact_kraus": 414.2066502246097,
+  "steane|exact_mixture": 800.9496700044239,
+  "steane|pta": 812.1257851272337
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "P3": {
+  "verdict": "mixed",
+  "n_holds": 6,
+  "n_testable": 7,
+  "n_series": 8,
+  "series": [
+   {
+    "code": "phaseflip_rep_d3",
+    "state": "+",
+    "lam": 0.001,
+    "B": [
+     0.1385246247596659,
+     0.24131166753621316,
+     0.3228455305769674,
+     0.40056415249818644
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   },
+   {
+    "code": "phaseflip_rep_d3",
+    "state": "+",
+    "lam": 0.004,
+    "B": [
+     0.14952800984375134,
+     0.22683115013529634,
+     0.2989370061581374,
+     0.3731412268933817
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   },
+   {
+    "code": "phaseflip_rep_d3",
+    "state": "-",
+    "lam": 0.001,
+    "B": [
+     0.05584497364575903,
+     -0.10189418134899328,
+     -0.2036090937548856,
+     -0.2645269645200328
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   },
+   {
+    "code": "phaseflip_rep_d3",
+    "state": "-",
+    "lam": 0.004,
+    "B": [
+     -0.04921802267018164,
+     -0.11563871353033767,
+     -0.23117055002825343,
+     -0.23873806819357035
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1.0,
+      1.5
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   },
+   {
+    "code": "phaseflip_rep_d5",
+    "state": "+",
+    "lam": 0.001,
+    "B": [
+     0.1576078533616681,
+     0.5898255349109507,
+     0.23408320603336802,
+     null
+    ],
+    "testable": false,
+    "abs_B_strictly_increasing": null,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "low_count_any": true
+   },
+   {
+    "code": "phaseflip_rep_d5",
+    "state": "+",
+    "lam": 0.004,
+    "B": [
+     0.22059330320282702,
+     0.3321410209313189,
+     0.4257532549759217,
+     0.5376020021010439
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   },
+   {
+    "code": "phaseflip_rep_d5",
+    "state": "-",
+    "lam": 0.001,
+    "B": [
+     -0.04968778418910752,
+     -0.011581872549815197,
+     -0.5228787452803376,
+     -0.2430380486862944
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": false,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      1.0,
+      1.5
+     ]
+    ],
+    "low_count_any": true
+   },
+   {
+    "code": "phaseflip_rep_d5",
+    "state": "-",
+    "lam": 0.004,
+    "B": [
+     -0.05980820449528904,
+     -0.14931052714887055,
+     -0.2820067583505507,
+     -0.39761254177556177
+    ],
+    "testable": true,
+    "abs_B_strictly_increasing": true,
+    "non_overlapping_pairs": [
+     [
+      0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.0
+     ],
+     [
+      1.0,
+      1.5
+     ],
+     [
+      1.0,
+      2.0
+     ]
+    ],
+    "low_count_any": false
+   }
+  ]
+ },
+ "P5": {
+  "data_only": {
+   "verdict": "holds",
+   "items": [
+    {
+     "code": "bitflip_rep_d3",
+     "lam": 0.004,
+     "B": -0.5859585037008264,
+     "ci": [
+      -0.6406496683204526,
+      -0.5328838773977619
+     ],
+     "flag": null,
+     "judged": true,
+     "ok": true,
+     "failures_pta_test": 419,
+     "failures_exact_test": 646,
+     "shots": [
+      50000,
+      20000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d3",
+     "lam": 0.008,
+     "B": -0.4940872014618574,
+     "ci": [
+      -0.5358908106461937,
+      -0.4538708720512471
+     ],
+     "flag": null,
+     "judged": true,
+     "ok": true,
+     "failures_pta_test": 661,
+     "failures_exact_test": 1031,
+     "shots": [
+      20000,
+      10000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d5",
+     "lam": 0.004,
+     "B": -0.7498847526291423,
+     "ci": [
+      -0.8093062388809324,
+      -0.6892101670468626
+     ],
+     "flag": null,
+     "judged": true,
+     "ok": true,
+     "failures_pta_test": 406,
+     "failures_exact_test": 415,
+     "shots": [
+      330000,
+      60000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d5",
+     "lam": 0.008,
+     "B": -0.6588527811280364,
+     "ci": [
+      -0.7114646410576195,
+      -0.6083318845509715
+     ],
+     "flag": null,
+     "judged": true,
+     "ok": true,
+     "failures_pta_test": 425,
+     "failures_exact_test": 775,
+     "shots": [
+      50000,
+      20000
+     ]
+    }
+   ],
+   "n_judged": 4
+  },
+  "ancilla_only": {
+   "verdict": "not testable",
+   "items": [
+    {
+     "code": "bitflip_rep_d3",
+     "lam": 0.004,
+     "B": null,
+     "ci": null,
+     "flag": "both_zero",
+     "judged": false,
+     "ok": null,
+     "failures_pta_test": 0,
+     "failures_exact_test": 0,
+     "shots": [
+      500000,
+      500000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d3",
+     "lam": 0.008,
+     "B": null,
+     "ci": null,
+     "flag": "both_zero",
+     "judged": false,
+     "ok": null,
+     "failures_pta_test": 0,
+     "failures_exact_test": 0,
+     "shots": [
+      500000,
+      500000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d5",
+     "lam": 0.004,
+     "B": null,
+     "ci": null,
+     "flag": "both_zero",
+     "judged": false,
+     "ok": null,
+     "failures_pta_test": 0,
+     "failures_exact_test": 0,
+     "shots": [
+      500000,
+      500000
+     ]
+    },
+    {
+     "code": "bitflip_rep_d5",
+     "lam": 0.008,
+     "B": null,
+     "ci": null,
+     "flag": "both_zero",
+     "judged": false,
+     "ok": null,
+     "failures_pta_test": 0,
+     "failures_exact_test": 0,
+     "shots": [
+      500000,
+      500000
+     ]
+    }
+   ],
+   "n_judged": 0
+  }
+ }
+}

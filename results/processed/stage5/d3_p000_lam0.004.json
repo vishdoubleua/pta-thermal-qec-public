@@ -1,0 +1,63 @@
+{
+ "d": 3,
+ "pattern": "p000",
+ "h": 0,
+ "w": 0,
+ "lam": 0.004,
+ "L": 0,
+ "total_probability": {
+  "exact": 1.0,
+  "pta": 1.0000000000000007
+ },
+ "level0_B": Infinity,
+ "parity_pta": {
+  "p_exact": 0.0,
+  "p_pta": 0.015159317552037343,
+  "B": Infinity,
+  "level1_B": Infinity,
+  "level1": {
+   "B": Infinity,
+   "twirl": {
+    "p": 0.017343542378215643,
+    "k": 2,
+    "n_failing_sets": 216.0,
+    "n_sets": 1128
+   },
+   "exact": {
+    "p": 0.0,
+    "k": null,
+    "n_failing_sets": 0.0,
+    "n_sets": 0
+   },
+   "n_locations": 48,
+   "n_locations_P1": 0
+  }
+ },
+ "pymatching": {
+  "p_exact": 0.0,
+  "p_pta": 0.015860720218553268,
+  "B": Infinity,
+  "level1_B": Infinity,
+  "level1": {
+   "B": Infinity,
+   "twirl": {
+    "p": 0.018359021996116585,
+    "k": 2,
+    "n_failing_sets": 227.0,
+    "n_sets": 1128
+   },
+   "exact": {
+    "p": 0.0,
+    "k": null,
+    "n_failing_sets": 0.0,
+    "n_sets": 0
+   },
+   "n_locations": 48,
+   "n_locations_P1": 0
+  }
+ },
+ "seconds": {
+  "enumeration": 0.012862499999755528,
+  "total": 0.016978300001937896
+ }
+}

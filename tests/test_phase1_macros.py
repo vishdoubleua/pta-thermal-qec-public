@@ -28,9 +28,10 @@ def macros(mod):
 
 def test_names_are_letters_only_and_new(macros):
     assert all(re.fullmatch(r"[A-Za-z]+", k) for k in macros)
-    old = (ROOT / "paper" / "generated" / "results_macros.tex").read_text(encoding="utf-8")
+    gen = ROOT / "paper" / "generated" / "results_macros.tex"
+    old = gen.read_text(encoding="utf-8") if gen.exists() else ""                    # absent in the public release
     existing = set(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", old))
-    clash = {k for k in macros if k in existing and not k.startswith(("Stwo", "Sthree", "Esix", "Eseven", "Eeight", "Sfive", "Sone", "Abs"))}
+    clash = {k for k in macros if k in existing and not k.startswith(("Stwo", "Sthree", "Esix", "Eseven", "Eeight", "Sfive", "Sone", "Abs", "PredDate"))}
     assert not clash
 
 

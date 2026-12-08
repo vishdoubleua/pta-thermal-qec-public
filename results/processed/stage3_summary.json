@@ -1,0 +1,9 @@
+{
+ "n_pairs": 142,
+ "n_groups": 142,
+ "n_state_avg": 62,
+ "tables_trained_per_logical_state": true,
+ "training_batches_carry_the_config_state": true,
+ "one_training_set_per_state": true,
+ "max_fallback_deviation_vs_runs_csv": 0.0
+}
