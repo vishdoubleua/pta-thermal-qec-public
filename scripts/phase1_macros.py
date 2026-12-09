@@ -390,6 +390,9 @@ def date_macros() -> dict[str, str]:
         if len(ds) != 1:
             raise RuntimeError(f"{ids} were recorded on different dates: {ds}")
         out[name] = long_date(ds.pop())
+    every = set(dt.values())
+    if len(every) == 1:                         # the text says 'P1-P10 were all recorded on <date>'
+        out["PredDateAll"] = long_date(every.pop())
     return out
 
 
