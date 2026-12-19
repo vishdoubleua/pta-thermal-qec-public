@@ -313,7 +313,7 @@ _COLTOKEN = re.compile(r"(?:>\{[^{}]*\})?(?:[pmbL]\{[^{}]*\}|[lcr])")
 
 
 def grid_tabular(text: str) -> str:
-    """A booktabs tabular redrawn in the grid style of the 6-page version (journal version): | between and around every
+    r"""A booktabs tabular redrawn in the grid style of the 6-page version (journal version): | between and around every
     column, \hline after every row (also the header), \cmidrule -> \cline (a grouped header keeps its grouping), no
     \toprule/\midrule/\bottomrule. Cells are not changed."""
     lines = text.split("\n")
