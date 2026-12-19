@@ -1,5 +1,5 @@
 """Paper macros for the Phase 1 revision results (Stage 2, Stage 3, E6, E7, E8, Stage 5), loaded by scripts/make_all.py.
-Every number in the rewritten paper that comes from these stages is one of these macros (no hand-typed numbers).
+Every number in the rewritten paper that comes from these stages is one of these macros (project rule: no hand-typed numbers).
 
 Inputs (results/processed/): stage2_summary.json, stage2_effects.csv, stage3_pairs.csv, stage3_state_avg.csv,
 stage3_summary.json, E6_effects.csv, E6_summary.json, stage4_summary.json, E7_results.csv, E8_bitflip.csv,
@@ -13,6 +13,7 @@ block below. Signed values are typeset like make_all.tex_number ($+0.123$); coun
 from __future__ import annotations
 
 import json
+import re
 import math
 from pathlib import Path
 
@@ -292,9 +293,68 @@ def _c(v):
     return "--" if v is None or (isinstance(v, float) and not math.isfinite(v)) else f"${v:+.2f}$"
 
 
-def table_families(lam: float = 4e-3) -> str:
+def _bold_row(row: str) -> str:
+    """A header row in bold: text cells in \\textbf, maths cells in \\boldsymbol (journal version)."""
+    def cell(c: str) -> str:
+        c = c.strip()
+        if not c:
+            return c
+        m = re.fullmatch(r"\\multicolumn\{(\d+)\}\{([^}]*)\}\{(.*)\}", c)
+        if m:
+            return f"\\multicolumn{{{m.group(1)}}}{{{m.group(2)}}}{{{cell(m.group(3))}}}"
+        if c.startswith("$") and c.endswith("$"):
+            return "$\\boldsymbol{" + c[1:-1] + "}$"
+        return "\\textbf{" + c + "}"
+    body, end = row.rsplit("\\\\", 1)
+    return " & ".join(cell(c) for c in re.split(r"(?<!\\)&", body)) + " \\\\" + end
+
+
+_COLTOKEN = re.compile(r"(?:>\{[^{}]*\})?(?:[pmbL]\{[^{}]*\}|[lcr])")
+
+
+def grid_tabular(text: str) -> str:
+    """A booktabs tabular redrawn in the grid style of the 6-page version (journal version): | between and around every
+    column, \hline after every row (also the header), \cmidrule -> \cline (a grouped header keeps its grouping), no
+    \toprule/\midrule/\bottomrule. Cells are not changed."""
+    lines = text.split("\n")
+    out = []
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        s = ln.strip()
+        m = re.match(r"\\begin\{tabular\}\{(.*)\}$", s)
+        if m:
+            toks = _COLTOKEN.findall(m.group(1))
+            assert "".join(toks) == m.group(1), m.group(1)
+            out.append(r"\begin{tabular}{|" + "|".join(toks) + "|}")
+        elif s == r"\toprule":
+            out.append(r"\hline")
+        elif s in (r"\midrule", r"\bottomrule"):
+            pass
+        elif s.startswith(r"\cmidrule"):
+            raise ValueError("\\cmidrule without a preceding row: " + s)
+        elif s.endswith("\\\\") and not s.startswith("%"):
+
+            def mc(mm):
+                lead = "|" if mm.start() == len(ln) - len(ln.lstrip()) else ""
+                return "\\multicolumn{" + mm.group(1) + "}{" + lead + mm.group(2) + "|}"
+            ln = re.sub(r"\\multicolumn\{(\d+)\}\{([lcr])\}", mc, ln)
+            nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+            if nxt.startswith(r"\cmidrule"):
+                ln += " " + re.sub(r"\\cmidrule(\([lr]*\))?\{(\d+-\d+)\}", r"\\cline{\2}", nxt)
+                i += 1
+            else:
+                ln += r" \hline"
+            out.append(ln)
+        else:
+            out.append(ln)
+        i += 1
+    return "\n".join(out)
+
+
+def table_families(lam: float = 4e-3, bold_header: bool = False) -> str:
     """T5: B, D and B + D of the parity-feature and full-record MAP families (PTA prior for B, exact prior for D) at
-    lambda = 4e-3, r = 0 and r = 1e-2 (E6_effects.csv; r = 0 equals Stage 2)."""
+    lambda = 4e-3, r = 0 and r = 1e-2 (E6_effects.csv; r = 0 equals Stage 2). bold_header: header rows in bold (journal)."""
     e = pd.read_csv(PROC / "E6_effects.csv", dtype={"state": str})
     e = e[(e.mechanism == "readout") & np.isclose(e.lam, lam)]
     rows = []
@@ -313,7 +373,37 @@ def table_families(lam: float = 4e-3) -> str:
             r" & & \multicolumn{3}{c}{$r = 0$} & \multicolumn{3}{c}{$r = 10^{-2}$} & \multicolumn{3}{c}{$r = 0$} & \multicolumn{3}{c}{$r = 10^{-2}$} \\",
             r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}",
             r"$d$ & State & $B$ & $D$ & $B{+}D$ & $B$ & $D$ & $B{+}D$ & $B$ & $D$ & $B{+}D$ & $B$ & $D$ & $B{+}D$ \\", r"\midrule"]
+    if bold_header:
+        head = [_bold_row(h) if h.rstrip().endswith("\\\\") else h for h in head]
     return "\n".join(head + rows + [r"\bottomrule", r"\end{tabular}"]) + "\n"
+
+
+def table_families_col(lam: float = 4e-3) -> str:
+    """The table of table_families() reformatted for the 6-page conference version: 9 columns, single-column width, grid
+    lines. Same data (E6_effects.csv, readout mechanism, lambda = 4e-3), same rounding (_c). One B column: the PTA-prior
+    channel effect at r = 0, which is the same for both decoder families (checked)."""
+    e = pd.read_csv(PROC / "E6_effects.csv", dtype={"state": str})
+    e = e[(e.mechanism == "readout") & np.isclose(e.lam, lam)]
+
+    def cell(d, st, fam, r, col):
+        g = e[(e.d == d) & (e.state == st) & (e.family == fam) & np.isclose(e.value, r)].iloc[0]
+        return _c(float(g[col]))
+
+    rows = []
+    for d in (3, 5, 7):
+        for st, lab in (("1", r"$\ket{1_L}$"), ("avg", "avg.")):
+            b = cell(d, st, "parity", 0.0, "B")
+            if b != cell(d, st, "full", 0.0, "B"):
+                raise RuntimeError(f"B differs between the families at d = {d}, {st}: one B column is not enough")
+            cells = [b, cell(d, st, "parity", 0.0, "D"), cell(d, st, "parity", 0.0, "B_plus_D"),
+                     cell(d, st, "full", 0.0, "D"), cell(d, st, "full", 0.0, "B_plus_D"),
+                     cell(d, st, "parity", 1e-2, "B_plus_D"), cell(d, st, "full", 1e-2, "B_plus_D")]
+            rows.append(f"{d} & {lab} & " + " & ".join(cells) + r" \\ \hline")
+    head = [r"% Reformatted from tab_families.tex (values copied programmatically, not retyped).",
+            r"\begin{tabular}{|c|c|c|c|c|c|c|c|c|}", r"\hline",
+            r"\multirow{2}{*}{$d$} & \multirow{2}{*}{State} & \multicolumn{5}{c|}{No readout error} & \multicolumn{2}{c|}{$r=10^{-2}$} \\ \cline{3-9}",
+            r" & & $B$ & $D_{\mathrm{par}}$ & $(B{+}D)_{\mathrm{par}}$ & $D_{\mathrm{full}}$ & $(B{+}D)_{\mathrm{full}}$ & $(B{+}D)_{\mathrm{par}}$ & $(B{+}D)_{\mathrm{full}}$ \\ \hline"]
+    return "\n".join(head + rows + [r"\end{tabular}"]) + "\n"
 
 
 PREDICTIONS = (   # (id, abridged statement, opening words of its definition in docs/decisions.md)
@@ -396,20 +486,27 @@ def date_macros() -> dict[str, str]:
     return out
 
 
-def table_predictions() -> str:
+def table_predictions(bold_header: bool = False) -> str:
     v = prediction_verdicts()
     dt = prediction_dates()
     rows = [f"{pid} & {txt} & {dt[pid]} & {v[pid]} \\\\" for pid, txt, _ in PREDICTIONS]
     head = [r"% Generated by scripts/make_all.py (scripts/phase1_macros.py) from the summaries in results/processed and the dates in docs/decisions.md. DO NOT EDIT.",
             r"\begin{tabular}{p{0.6cm}p{9.0cm}p{1.5cm}p{4.5cm}}", r"\toprule",
             r"ID & Prediction (abridged; full text and verdict rules in the decision log) & Recorded & Outcome \\", r"\midrule"]
+    if bold_header:
+        head = [_bold_row(h) if h.rstrip().endswith("\\\\") else h for h in head]
+        head = [h.replace("p{", r">{\raggedright\arraybackslash}p{") if h.startswith(r"\begin{tabular}") else h for h in head]
     return "\n".join(head + rows + [r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 
 def write_tables(out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
-    for name, text in (("tab_families.tex", table_families()), ("tab_predictions.tex", table_predictions())):
+    for name, text in (("tab_families.tex", table_families()), ("tab_families_col.tex", table_families_col()),
+                       ("tab_predictions.tex", table_predictions()),
+                       # journal version: bold header rows, grid lines as in the 6-page version
+                       ("tab_families_journal.tex", grid_tabular(table_families(bold_header=True))),
+                       ("tab_predictions_journal.tex", grid_tabular(table_predictions(bold_header=True)))):
         p = out_dir / name
         p.write_text(text, encoding="utf-8")
         paths.append(p)
@@ -430,7 +527,9 @@ def abstract_macros() -> dict:
       AbsReadoutValue, AbsReadoutPhrase       r = 1e-3 and 'more than half' if the minimum removed fraction over the
                                     d = 5, 7 cases exceeds 50% (raises otherwise)
       AbsExcitationPct, AbsExcitationPhrase   n = 1e-3 as a percentage and 'about half' if the minimum removed fraction
-                                    lies within 45-55% ('more than half' above 55%)."""
+                                    lies within 45-55% ('more than half' above 55%).
+      AbsReadoutWords, AbsExcitationWords     r = 1e-3 and n = 1e-3 in words ('one in a thousand', the wording of the
+                                    6-page abstract); used only by the journal abstract, which contains no maths."""
     out = {"AbsDistMin": "3", "AbsDistMax": "7"}
     m5 = stage5()
     good = [d for d in (3, 5, 7) if int(m5[f"SfiveTestable{DN[d]}"]) and
@@ -460,6 +559,7 @@ def abstract_macros() -> dict:
     out["AbsExcitationPhrase"] = "about half" if 45 <= n3 <= 55 else ("more than half" if n3 > 55 else None)
     if out["AbsExcitationPhrase"] is None:
         raise RuntimeError("excitation 1e-3 removes less than 45%")
+    out["AbsReadoutWords"] = out["AbsExcitationWords"] = "one in a thousand"   # r = n = 1e-3, as above
     return out
 
 

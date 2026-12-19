@@ -1,18 +1,30 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "pta-thermal-qec: circuit-level evaluation of the Pauli twirling approximation for thermal relaxation noise in low-distance quantum error-correcting codes"
+title: "pta-thermal-qec: simulation code for comparing thermal relaxation with its Pauli twirling approximation in quantum error-correcting codes"
 type: software
 authors:
   - family-names: "Duraipandiyan"
     given-names: "Vishwa"
+    affiliation: "SRM Institute of Science and Technology, Ramapuram"
+  - family-names: "Kumar A"
+    given-names: "Ranjith"
+    affiliation: "SRM Institute of Science and Technology, Ramapuram"
+  - family-names: "Sudhan"
+    given-names: "M. B."
+    affiliation: "SRM Institute of Science and Technology, Ramapuram"
+version: 1.0.0
+date-released: "2026-12-19"
 repository-code: "https://github.com/vishdoubleua/pta-thermal-qec-public"
 license: MIT
-date-released: "2026-11-25"
 abstract: >-
-  Code, configurations and processed results for a circuit-level comparison of exact
-  zero-temperature thermal relaxation with its Pauli twirling approximation (PTA) in
-  bit-flip and phase-flip repetition codes and the Steane code, separating the channel
-  effect from the decoder effect with lookup-table decoders trained on PTA or exact noise.
+  A circuit-level simulation framework that compares exact zero-temperature thermal-relaxation
+  noise with its Pauli twirling approximation in small quantum error-correcting codes
+  (bit-flip and phase-flip repetition codes and the Steane code). Both channels act at identical
+  locations of the same scheduled circuits. The framework provides seeded trajectory simulation
+  with Qiskit Aer, an exact classical model and exact enumeration of the measurement records of
+  the bit-flip code, lookup-table, matching, Hamming and exact maximum-a-posteriori decoders,
+  added readout, excitation and gate-noise models, and statistical analysis tools that separate
+  the effect of the noise channel from the effect of the decoder.
 keywords:
   - quantum error correction
   - Pauli twirling approximation

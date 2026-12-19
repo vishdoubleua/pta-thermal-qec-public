@@ -188,8 +188,21 @@ def b_figure(df: pd.DataFrame, code: str):
     return fig
 
 
-def b_all_figure(df: pd.DataFrame):
-    """B vs lambda for every code in one two-column-width figure (3 x 2 panels), legend inside each panel."""
+def label_panels(axes) -> None:
+    """Panel labels (a), (b), ... on the visible axes, in reading order: put in front of the panel title, or as a
+    left-aligned title where a panel has none (journal version)."""
+    for k, ax in enumerate([a for a in axes if a.get_visible()]):
+        lab = f"({chr(ord('a') + k)})"
+        title = ax.get_title()
+        if title:
+            ax.set_title(f"{lab} {title}")
+        else:
+            ax.set_title(lab, loc="left")
+
+
+def b_all_figure(df: pd.DataFrame, panel_labels: bool = False):
+    """B vs lambda for every code in one two-column-width figure (3 x 2 panels), legend inside each panel; with
+    panel_labels, (a)-(f) in front of the panel titles (journal version)."""
     codes = [c for c in CODE_TITLE if ((df.code == c) & (df.kind == "B") & df.estimate.notna()).any()]
     if not codes:
         raise ValueError("no computable B in the table")
@@ -209,6 +222,8 @@ def b_all_figure(df: pd.DataFrame):
             ax.set_ylabel("")
         h, lab = ax.get_legend_handles_labels()
         ax.legend(h, lab, loc="best", frameon=False, handlelength=1.6, labelspacing=0.2, borderaxespad=0.2)
+    if panel_labels:
+        label_panels(axes.ravel())
     return fig
 
 

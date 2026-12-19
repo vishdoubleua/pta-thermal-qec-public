@@ -8,7 +8,7 @@ results/raw/*.npz
 # exact density-matrix reference cache (regenerable)
 tests/.exact_dm_cache/
 
-# local tools (Tectonic) and LaTeX build output
+# never part of this repository: local tools, manuscript sources, build archives
 .tools/
-paper/build/
+paper/
 dist/

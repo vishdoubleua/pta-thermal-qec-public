@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from . import config
 
-DROPPED_LAMBDA = 2.5e-4          # first thing to go when the campaign does not fit (PLAN Step 7)
+DROPPED_LAMBDA = 2.5e-4          # first thing to go when the campaign does not fit (campaign-hours rule)
 LIMIT_HOURS = 60.0
 REDUCED_CAPS = (500_000, 500_000)
 
