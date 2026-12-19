@@ -198,7 +198,7 @@ def test_real_increment_macros_agree_with_the_summary_and_have_quadrature_width(
         assert (ci_hi - ci_lo) / 2 == pytest.approx(m.hypot(hw(hi), hw(lo)), rel=0.25)          # independent effects: add in quadrature
 
 
-# ------------------------------------------------------------------ phase-flip state macros and the compile step
+# ------------------------------------------------------------------ phase-flip state macros
 def _phase_rows(plus_est=(0.30, 0.25), minus_est=(-0.10, -0.20), minus_ci_zero=False):
     rows = []
     for st, ests in (("+", plus_est), ("-", minus_est)):
@@ -225,51 +225,6 @@ def test_phaseflip_macros_refuse_a_state_whose_b_changes_sign(tmp_path):
     _write_csv(p, _phase_rows(plus_est=(0.30, -0.05)))
     with pytest.raises(RuntimeError, match="one sign"):
         ma.e1_macros(p)
-
-
-def test_parse_tex_log_judges_only_the_last_pass():
-    first = "LaTeX Warning: Citation `garner2026' on page 1 undefined on input line 57.\nLaTeX Warning: Reference `fig:ler' on page 2 undefined on input line 9."
-    final_ok = "Overfull " + BS + "hbox (40.08pt too wide) in paragraph at lines 163--172\n"
-    log = first + "\nnote: Rerunning TeX because \"main.aux\" changed ...\n" + final_ok
-    s = ma.parse_tex_log(log)
-    assert s["undefined"] == [] and s["errors"] == [] and s["overfull"] == ["40.08"]
-    bad = first + "\nnote: Rerunning TeX because \"main.aux\" changed ...\n" + first + "\n! Undefined control sequence.\n"
-    s = ma.parse_tex_log(bad)
-    assert sorted(s["undefined"]) == ["fig:ler", "garner2026"] and s["errors"] == ["! Undefined control sequence."]
-    assert ma.parse_tex_log(first)["undefined"] == ["garner2026", "fig:ler"]                    # single pass: taken as final
-
-
-def tex_doc(body):
-    return BS + "documentclass{article}" + BS + "begin{document}" + body + BS + "end{document}"
-
-
-def test_compile_requires_tectonic(monkeypatch, tmp_path):
-    monkeypatch.setattr(ma, "find_tectonic", lambda: None)
-    (tmp_path / "x.tex").write_text(tex_doc("x"), encoding="utf-8")
-    with pytest.raises(RuntimeError, match="Tectonic not found"):
-        ma.compile_paper(tmp_path / "x.tex")
-
-
-needs_tectonic = pytest.mark.skipif(ma.find_tectonic() is None, reason="Tectonic not installed")
-
-
-@needs_tectonic
-@pytest.mark.slow
-def test_compile_paper_builds_the_real_manuscript_without_problems():
-    summary = ma.compile_paper(log=lambda *_: None)
-    assert summary["errors"] == [] and summary["undefined"] == []
-    assert (ROOT / "paper" / "build" / "main.pdf").stat().st_size > 50_000
-
-
-@needs_tectonic
-@pytest.mark.slow
-def test_compile_paper_fails_loudly_on_a_broken_document(tmp_path):
-    (tmp_path / "bad.tex").write_text(tex_doc(BS + "nosuchmacro"), encoding="utf-8")
-    with pytest.raises(RuntimeError):
-        ma.compile_paper(tmp_path / "bad.tex")
-    (tmp_path / "bad2.tex").write_text(tex_doc("see " + BS + "ref{nolabel}"), encoding="utf-8")
-    with pytest.raises(RuntimeError, match="undefined"):
-        ma.compile_paper(tmp_path / "bad2.tex")
 
 
 # ------------------------------------------------------- E2/E3 and mechanism macros (from the numbers JSON files)

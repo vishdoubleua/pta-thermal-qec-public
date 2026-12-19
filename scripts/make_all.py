@@ -1,9 +1,10 @@
-"""Generate everything in paper/ that carries a number (project rule: no hand-typed numbers).
+"""Generate every macro, table and figure that carries a number (project rule: no hand-typed numbers).
 
     python scripts/make_all.py [--macros-only]
 
-Currently writes paper/generated/results_macros.tex: one LaTeX macro per headline number, recomputed from the saved
-batches in results/raw (fixed bootstrap seed, so the file is reproducible). Tables and figures are added in Step 13.
+Writes results/generated/results_macros.tex: one LaTeX macro per headline number, recomputed from the saved batches in
+results/raw and the summaries in results/processed (fixed bootstrap seed, so the file is reproducible), the generated
+LaTeX tables next to it in results/generated/, and the vector figures in figures/.
 
 Macro naming (LaTeX command names may contain only letters):
   \\EzeroB<State><Lam><Est|Lo|Hi>   E0 channel effect B (Steane, T2/T1 = 2.0, all_ops) and its 95% bootstrap CI
@@ -35,7 +36,7 @@ from src import runner  # noqa: E402
 
 STATE_NAME = {"0": "Zero", "1": "One", "+": "Plus"}
 LAM_NAME = {1e-3: "LamOne", 4e-3: "LamFour"}
-MACRO_PATH = ROOT / "paper" / "generated" / "results_macros.tex"
+MACRO_PATH = ROOT / "results" / "generated" / "results_macros.tex"
 
 
 def _load(name):
@@ -411,67 +412,11 @@ def write_macros(path: Path, macros: dict[str, str]) -> None:
     path.write_text(render_macros(macros), encoding="utf-8")
 
 
-# ------------------------------------------------------------------------------------------ LaTeX compile
-def find_tectonic() -> str | None:
-    """$TECTONIC, then the project-local .tools/tectonic/tectonic[.exe], then PATH."""
-    cands = [os.environ.get("TECTONIC"), str(ROOT / ".tools" / "tectonic" / "tectonic.exe"),
-             str(ROOT / ".tools" / "tectonic" / "tectonic")]
-    for c in cands:
-        if c and Path(c).exists():
-            return c
-    return shutil.which("tectonic")
-
-
-def parse_tex_log(log: str) -> dict:
-    """Problems in the LAST TeX pass of a Tectonic/LaTeX log: undefined references or citations, errors, overfull boxes.
-    (Earlier passes legitimately contain undefined labels; only what survives the final pass counts.)"""
-    last = log.split("Rerunning TeX")[-1] if "Rerunning TeX" in log else log
-    return {"undefined": re.findall(r"(?:Reference|Citation) `([^']+)'[^\n]*undefined", last),
-            "errors": re.findall(r"^!.*$", last, flags=re.M),
-            "overfull": re.findall(r"Overfull \\[hv]box \(([\d.]+)pt too (?:wide|high)\)", last)}
-
-
-def compile_paper(main_tex: Path | None = None, tectonic: str | None = None, log=print) -> dict:
-    """Compile paper/main.tex with Tectonic into paper/build/. Raises on a failed build, undefined references/citations or
-    TeX errors; overfull boxes are reported (they are layout, not content). Returns the parsed log summary."""
-    main_tex = main_tex or ROOT / "paper" / "main.tex"
-    tectonic = tectonic or find_tectonic()
-    if tectonic is None:
-        raise RuntimeError("Tectonic not found (set TECTONIC or install it under .tools/tectonic): cannot compile the paper")
-    out = main_tex.parent / "build"
-    out.mkdir(exist_ok=True)
-    for f in out.glob("*"):
-        f.unlink()
-    proc = subprocess.run([tectonic, "-X", "compile", main_tex.name, "--outdir", "build", "--keep-logs"], cwd=main_tex.parent,
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
-    logfile = out / (main_tex.stem + ".log")
-    summary = parse_tex_log(logfile.read_text(encoding="utf-8", errors="replace") if logfile.exists() else proc.stdout + proc.stderr)
-    if proc.returncode != 0 or not (out / (main_tex.stem + ".pdf")).exists():
-        raise RuntimeError(f"Tectonic failed (exit {proc.returncode}):\n{proc.stderr[-2000:]}")
-    if summary["errors"] or summary["undefined"]:
-        raise RuntimeError(f"LaTeX problems: errors={summary['errors']} undefined={sorted(set(summary['undefined']))}")
-    log(f"compiled {main_tex.name} -> {out / (main_tex.stem + '.pdf')}; overfull boxes: {summary['overfull'] or 'none'}")
-    return summary
-
-
-def export_overleaf(log=print):
-    """Build dist/overleaf.zip (main.tex, macros, only the figures main.tex includes) and compile the exported copy."""
-    return _load("export_overleaf").export(log=log)
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--macros-only", action="store_true", help="(default behaviour for now; tables/figures come in Step 13)")
     ap.add_argument("--out", type=Path, default=MACRO_PATH)
-    ap.add_argument("--no-compile", action="store_true", help="skip the LaTeX compile of paper/main.tex")
-    ap.add_argument("--no-export", action="store_true", help="skip building dist/overleaf.zip")
-    ap.add_argument("--compile-only", action="store_true", help="only compile paper/main.tex (macros and figures as they are)")
     args = ap.parse_args(argv)
-    if args.compile_only:
-        compile_paper()
-        if not args.no_export:
-            export_overleaf()
-        return 0
     macros = e0_macros(runner.Settings.from_common())
     if E1_SUMMARY.exists():
         macros.update(e1_macros(E1_SUMMARY))
@@ -487,7 +432,7 @@ def main(argv=None) -> int:
         if (ROOT / "results" / "processed" / "stage5_summary.json").exists():
             p1 = _load("phase1_macros")
             macros.update(p1.phase1_macros())                          # Stage 2, 3, E6, E7, E8, Stage 5
-            p1.write_tables(args.out.parent)                           # generated/tab_families.tex, tab_predictions.tex
+            p1.write_tables(args.out.parent)                           # tab_families.tex, tab_predictions.tex and variants
             spec1 = importlib.util.spec_from_file_location("phase1_figures", ROOT / "analysis" / "phase1_figures.py")
             f1 = importlib.util.module_from_spec(spec1)
             spec1.loader.exec_module(f1)
@@ -499,12 +444,10 @@ def main(argv=None) -> int:
         spec.loader.exec_module(figs)
         written = figs.make_e1_figures(E1_SUMMARY, ROOT / "figures")
         print(f"wrote {len(written)} E1 figures to figures/")
+        if (ROOT / "results" / "processed" / "stage5_summary.json").exists():
+            print(f"wrote {len(f1.make_journal_figures(ROOT / 'figures', E1_SUMMARY))} panel-labelled figures (journal) to figures/")
     write_macros(args.out, macros)
     print(f"wrote {args.out} ({len(macros)} macros)")
-    if not args.no_compile and (ROOT / "paper" / "main.tex").exists():
-        compile_paper()
-        if not args.no_export:
-            export_overleaf()
     return 0
 
 

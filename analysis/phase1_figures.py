@@ -66,7 +66,7 @@ def fig_stage2_ler(out: Path) -> Path:
 MECH = (("readout", "readout error $r$"), ("excitation", "excited-state fraction $n$"), ("depol2", "2q depolarising $q$"))
 
 
-def fig_e6_families(out: Path, lam: float = 4e-3, state: str = "1") -> Path:
+def fig_e6_families(out: Path, lam: float = 4e-3, state: str = "1", panel_labels: bool = False) -> Path:
     plt = _plt()
     e = pd.read_csv(PROC / "E6_effects.csv", dtype={"state": str})
     e = e[np.isclose(e.lam, lam) & (e.state == state)]
@@ -94,11 +94,13 @@ def fig_e6_families(out: Path, lam: float = 4e-3, state: str = "1") -> Path:
           Line2D([], [], color=ef.SECONDARY, ls="--", marker="s", ms=3.4, mfc="white", lw=1.0)]
     axes[-1].legend(h, ["d = 3", "d = 5", "d = 7", "full record", "parity features"], loc="upper right", frameon=False,
                     fontsize=8, handlelength=1.8)
+    if panel_labels:
+        ef.label_panels(axes)
     fig.tight_layout()
     return ef.save(fig, out)
 
 
-def fig_e7(out: Path) -> Path:
+def fig_e7(out: Path, panel_labels: bool = False) -> Path:
     plt = _plt()
     e = pd.read_csv(PROC / "E7_results.csv", dtype={"state": str})
     fig, axes = plt.subplots(1, 2, figsize=(ef.WIDTH_IN, 2.8), sharey=True)
@@ -125,6 +127,8 @@ def fig_e7(out: Path) -> Path:
         ax.set_ylim(-1.0, 1.2)
         ax.grid(True)
     axes[0].set_ylabel("channel effect $B$")
+    if panel_labels:
+        ef.label_panels(axes)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], color=c, ls=ls, marker=mk, ms=3.2, lw=0.9) for (c, ls, mk) in style.values()]
     labs = [r"$|+\rangle$, $10^{-3}$", r"$|+\rangle$, $4{\times}10^{-3}$", r"$|-\rangle$, $10^{-3}$", r"$|-\rangle$, $4{\times}10^{-3}$"]
@@ -172,6 +176,15 @@ def make_phase1_figures(out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     return [fig_stage2_ler(out_dir / "stage2_ler.pdf"), fig_e6_families(out_dir / "e6_families.pdf"),
             fig_e7(out_dir / "e7_t2t1.pdf"), fig_stage5(out_dir / "stage5_pred_vs_exact.pdf")]
+
+
+def make_journal_figures(out_dir: Path, e1_csv: Path) -> list[Path]:
+    """The multi-panel figures with panel labels (a), (b), ... for the journal version; the conference versions keep
+    the unlabelled files."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    return [ef.save(ef.b_all_figure(ef.load(e1_csv), panel_labels=True), out_dir / "E1_B_all_panels.pdf"),
+            fig_e6_families(out_dir / "e6_families_panels.pdf", panel_labels=True),
+            fig_e7(out_dir / "e7_t2t1_panels.pdf", panel_labels=True)]
 
 
 if __name__ == "__main__":
