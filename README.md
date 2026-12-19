@@ -124,9 +124,9 @@ analysis/          figure code (e1_figures.py, phase1_figures.py)
 tests/             unit, regression and statistical tests; tests/exact_dm.py is an independent density-matrix reference
 results/raw/       runs.csv, per-configuration .done.json markers, pilot.json (the .npz data are not included)
 results/processed/ reports and summary tables of every experiment and stage
-results/generated/ LaTeX macros and tables written by scripts/make_all.py
+results/generated/ LaTeX macros and tables written by scripts/make_all.py (not tracked)
 results/logs/      progress logs of the campaigns
-figures/           vector PDF figures written by scripts/make_all.py
+figures/           vector PDF figures written by scripts/make_all.py (not tracked, except the E1 figures)
 docs/              conventions.md (definitions) and decisions.md (timestamped decision log)
 ```
 
