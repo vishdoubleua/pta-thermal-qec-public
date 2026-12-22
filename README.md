@@ -134,7 +134,7 @@ docs/              conventions.md (definitions) and decisions.md (timestamped de
 
 A paper describing this work is in preparation; citation details will be added after publication.
 
-Code DOI: to be added on the first Zenodo software release.
+Code DOI (version 1.0.0): [10.5281/zenodo.25405586](https://doi.org/10.5281/zenodo.25405586)
 
 The software metadata are in [`CITATION.cff`](CITATION.cff).
 

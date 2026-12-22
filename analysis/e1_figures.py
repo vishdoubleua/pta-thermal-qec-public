@@ -189,20 +189,16 @@ def b_figure(df: pd.DataFrame, code: str):
 
 
 def label_panels(axes) -> None:
-    """Panel labels (a), (b), ... on the visible axes, in reading order: put in front of the panel title, or as a
-    left-aligned title where a panel has none (journal version)."""
+    """Panel labels (a), (b), ... on the visible axes, in reading order: the panel title is removed and only the
+    letter is shown, left-aligned; the panel contents are given in the text (journal version)."""
     for k, ax in enumerate([a for a in axes if a.get_visible()]):
-        lab = f"({chr(ord('a') + k)})"
-        title = ax.get_title()
-        if title:
-            ax.set_title(f"{lab} {title}")
-        else:
-            ax.set_title(lab, loc="left")
+        ax.set_title("")
+        ax.set_title(f"({chr(ord('a') + k)})", loc="left")
 
 
 def b_all_figure(df: pd.DataFrame, panel_labels: bool = False):
     """B vs lambda for every code in one two-column-width figure (3 x 2 panels), legend inside each panel; with
-    panel_labels, (a)-(f) in front of the panel titles (journal version)."""
+    panel_labels, the bare letters (a)-(f) in place of the panel titles (journal version)."""
     codes = [c for c in CODE_TITLE if ((df.code == c) & (df.kind == "B") & df.estimate.notna()).any()]
     if not codes:
         raise ValueError("no computable B in the table")
